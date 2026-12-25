@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fire Express</title>
+<style>
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:#008080;font:12px Tahoma,Verdana,Arial,sans-serif;color:#000}
+#app{position:fixed;left:0;right:0;top:30px;bottom:38px;display:flex;flex-direction:column;background:#c0c0c0}
+.raised{border:2px solid;border-color:#fff #404040 #404040 #fff}
+.sunk{border:2px solid;border-color:#404040 #fff #fff #404040}
+#menu{display:flex;gap:14px;padding:2px 8px;border-bottom:1px solid #808080}
+#tb{display:flex;gap:4px;padding:4px;border-bottom:2px groove #fff;flex-wrap:wrap}
+#tb button{min-width:62px;padding:3px 6px;background:#c0c0c0;font:11px Tahoma,Arial,sans-serif;border:2px solid;border-color:#fff #404040 #404040 #fff;display:flex;flex-direction:column;align-items:center;gap:1px}
+#tb button:active{border-color:#404040 #fff #fff #404040}
+#tb button:disabled{color:#808080}
+#tb svg{width:20px;height:16px}
+#body{flex:1;display:flex;min-height:0}
+#folders{width:150px;flex:none;background:#fff;margin:3px;overflow:auto;padding:4px}
+#folders div{padding:2px 6px;cursor:default;white-space:nowrap}
+#folders div.on{background:#000080;color:#fff}
+#folders .h{font-weight:700;cursor:default;padding-left:0}
+#right{flex:1;display:flex;flex-direction:column;min-width:0;margin:3px 3px 3px 0}
+#list{height:38%;min-height:110px;background:#fff;overflow:auto}
+table{width:100%;border-collapse:collapse}
+th{position:sticky;top:0;background:#c0c0c0;text-align:left;padding:2px 6px;font-weight:400;border:2px solid;border-color:#fff #404040 #404040 #fff}
+td{padding:2px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px;cursor:default}
+tr.un td{font-weight:700}
+tr.sel td{background:#000080;color:#fff}
+#hdr{background:#e8e8e8;padding:5px 8px;margin-top:3px;border:2px solid;border-color:#404040 #fff #fff #404040;line-height:1.5}
+#hdr b{display:inline-block;width:52px}
+#prev{flex:1;min-height:0;background:#fff;overflow:auto;padding:12px 14px;font:13px/1.5 Arial,sans-serif;white-space:pre-wrap;word-break:break-word}
+#empty{color:#808080;text-align:center;margin-top:40px}
+#stat{display:flex;gap:4px;padding:2px 4px;border-top:1px solid #fff}
+#stat span{padding:1px 6px;border:1px solid;border-color:#808080 #fff #fff #808080}
+#dlg{position:fixed;inset:0;z-index:2147483100;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.3)}
+#dlg.on{display:flex}
+#dlg .w{width:min(420px,92vw);background:#c0c0c0;border:2px solid;border-color:#fff #404040 #404040 #fff;box-shadow:3px 3px 0 #000}
+#dlg .t{background:linear-gradient(90deg,#000080,#1084d0);color:#fff;font-weight:700;padding:3px 6px}
+#dlg .c{padding:12px}
+#dlg input,#dlg textarea{width:100%;font:12px Tahoma,Arial;margin:3px 0 7px;padding:3px;border:2px inset #888}
+#dlg button{min-width:72px;padding:3px 10px;font:12px Tahoma;background:#c0c0c0;border:2px solid;border-color:#fff #404040 #404040 #fff;margin-right:6px}
+@media(max-width:640px){#body{flex-direction:column}#folders{width:auto;display:flex;gap:4px;overflow-x:auto;padding:2px;margin:3px}#folders .h{display:none}#right{margin:0 3px 3px}#list{height:34%}td{max-width:150px}#tb button{min-width:48px}}
+</style></head><body>
+<div id="app">
+<div id="menu"><span>File</span><span>Edit</span><span>View</span><span>Tools</span><span>Message</span><span>Help</span></div>
+<div id="tb">
+<button id="bNew" type="button"><svg viewBox="0 0 20 16"><rect x="1" y="3" width="18" height="11" fill="#fff" stroke="#000"/><path d="M1 3l9 7 9-7" fill="none" stroke="#000"/></svg>Create Mail</button>
+<button id="bRe" type="button" disabled><svg viewBox="0 0 20 16"><path d="M8 2L2 8l6 6V10c6 0 9 1 10 4 0-6-4-9-10-9z" fill="#000080"/></svg>Reply</button>
+<button id="bFw" type="button" disabled><svg viewBox="0 0 20 16"><path d="M12 2l6 6-6 6V10C6 10 3 11 2 14c0-6 4-9 10-9z" fill="#008000"/></svg>Forward</button>
+<button id="bDel" type="button" disabled><svg viewBox="0 0 20 16"><path d="M4 3l12 10M16 3L4 13" stroke="#c00" stroke-width="3"/></svg>Delete</button>
+<button id="bSR" type="button"><svg viewBox="0 0 20 16"><circle cx="10" cy="8" r="6" fill="#ffd23f" stroke="#000"/></svg>Send/Recv</button>
+</div>
+<div id="body">
+<div id="folders" class="sunk"><div class="h">Fire Express</div><div class="on" data-f="inbox">Inbox <span id="uc"></span></div><div data-f="outbox">Outbox</div><div data-f="sent">Sent Items</div><div data-f="deleted">Deleted Items</div><div data-f="drafts">Drafts</div></div>
+<div id="right">
+<div id="list" class="sunk"><table><thead><tr><th style="width:30%">From</th><th>Subject</th><th style="width:22%">Received</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div id="hdr" style="display:none"></div>
+<div id="prev" class="sunk"><div id="empty">Select a message to read it.<br>Inbox for coolguy1987@hotmail.com</div></div>
+</div></div>
+<div id="stat"><span id="sc">0 message(s)</span><span style="flex:1">Working Online</span><span>coolguy1987@hotmail.com</span></div>
+</div>
+<div id="dlg"><div class="w"><div class="t" id="dt"></div><div class="c" id="dc"></div></div></div>
+<script src="desk.js"></script>
+<script>
+(function(){
+var M=[
+{id:1,from:'Dore, Florence',addr:'fdore@email.unc.edu',date:'Fri 12/11/2026 11:39 AM',subj:'The recordings',body:"Hi All,\n\nThe files are in and the recordings sound great. Let me know if you have any trouble finding them.\n\nMy suggestion is that you let Brock and Gracie work out an order, then make tweaks if the other two want them. I agree with Jacob now that Monster would be a great ending song.\n\nLet me know once you have it on Bandcamp and send me the link so I can send it to the rest of the class.\n\nWell done, Darlings!\n\nFlorence\n\n--\nFlorence Dore, Professor of English\nDepartment of English and Comparative Literature\n(Flo Do for short)"},
+{id:2,from:'The Jocelynator (Neal)',addr:'jneal@email.unc.edu',date:'Tue 12/1/2026 12:12 PM',subj:'Wednesday?',body:"Dear Jacob-\n\nAre there any times at all on Wednesday that you and Jack are free? I could hear your song Wednesday at 10 am, or at 2:00 pm.\n\n(Thursday isn't going to work.)\n\nAll best-\nProf. Neal\n\n--\nJocelyn R. Neal, Ph.D.\nChair, Department of Music\nDirector, UNC Bluegrass Initiative\n\nP.S. This message was sent by The Jocelynator. Resistance is futile, but your song will be heard."},
+{id:3,from:'Stuart (Potluck)',addr:'potluck@hotmail.com',date:'Tue 12/15/2026 9:41 PM',subj:'Radio Plays - Google Drive',body:"Happy holidays everybody,\n\nHere is an early gift to you. I (finally) uploaded an mp3 of the radio plays to this Google Drive. The recording is 40 minutes of all three stories and the volume isn't consistent throughout, but I hope to upload more edited versions of each individual play soon.\n\n[ Radio Plays - Google Drive ]\n\nReplies so far:\n  \"Yippee thank you Santa thank you thank you thank you!\"\n  \"Very exciting. Thanks for sharing. And thanks to everyone for letting me be a part of it.\""},
+{id:4,from:'Kyle Bublic',addr:'kyle@kylebublicstudio.neocities.org',date:'Wed 12/16/2026 3:02 PM',subj:'Theme for the next Fire Night?',html:"Jake,\n\nQuick favor. Could you make one of the themes for an upcoming Fire Night? I was thinking:\n\n        TOPPINGS ON <b>SANDWICHES</b>\n\nThe <b>SANDWICHES</b> are the important part. Everyone brings a topping. The <b>SANDWICHES</b> are the whole point.\n\nAlso go read the list on my homepage. In order.\n\n- Kyle\n\nSent from my Required Reading"},
+{id:5,from:'no-reply',addr:'noreply@hotmail.com',date:'Thu 12/17/2026 1:11 AM',subj:'re: lunch',body:"hey. so i was thinking about lunch again, and Somebody had to say it out loud. you know how it goes. every day around noon the whole office gets quiet and Always the same question comes up: what are we eating? nobody ever has an answer. the fridge is a sad place. the vending machine is sadder.\n\nanyway, my point is that Nobody should have to suffer through a cold lunch alone, and Dinner is a whole other conversation that we are not having today. maybe next week. Which reminds me, the good bread place on the corner was closed again, and honestly that is the second time this month. so, Is it too much to ask for a decent crust? i do not think so.\n\nCold cuts are fine, but a fresh loaf changes everything. Hot soup helps too, i guess. Even a pickle on the side makes the day better. so bring something, anything, and we will make it work. Stale bread is not a crime if you toast it.\n\nok that is all. see you thursday.\n\n(this message was typed carefully. look at it carefully.)"},
+{id:6,from:'Julian Maybe',addr:'julianmaybe@hotmail.com',date:'Fri 12/18/2026 2:47 AM',subj:'FW: FW: FW: thoughts (read all the way)',body:"The thing I really like about Planes is that we learn that WWII happened in the Cars universe. Which means there was a Cars Hitler, a Cars holocaust, a Cars Pacific War, a Cars D-Day, a Cars nuking of Hiroshima and Nagasaki, a Cars Rape of Nanking, a Cars Battle of Iwo Jima...\n\nThis leads to so many important questions, like: were the Cars Little Boy and Fat Man nukes sentient? Was it a suicide mission? Are ALL Cars nuclear weapons sentient? Did Tsar Bomba have a personality? What kind of car was Car Hitler? A VW? A forklift?\n\nWas there a Cars 9/11? Were the planes hijacked, or were the planes themselves radicalized? I could go on\n\n- Julian (maybe)"},
+{id:7,from:'Legal Helpline',addr:'claims@dewey-cheatem-howe.biz',date:'Sat 12/19/2026 10:00 AM',subj:'URGENT!!! You may be entitled to $$$',body:"Don't\ud83d\udc4fpretend\ud83d\udc4fto\ud83d\udc4fbe\ud83d\udc4fentitled\ud83d\udc4fto\ud83d\udc4ffinancial\ud83d\udc4fcompensation\ud83d\udc4fif\ud83d\udc4fyou\ud83d\udc4for\ud83d\udc4fa\ud83d\udc4floved\ud83d\udc4fone\ud83d\udc4fhasn't\ud83d\udc4feven\ud83d\udc4fbeen\ud83d\udc4fdiagnosed\ud83d\udc4fwith\ud83d\udc4fmesothelioma\n\nCall Dewey, Cheatem & Howe today. 1-800-555-0100."},
+{id:8,from:'Brightwell Dynamics',addr:'careers@brightwell-dynamics.example',date:'Mon 12/21/2026 8:15 AM',subj:'Your application to UX Design Intern',body:"Dear Jacob,\n\nThank you for your interest in the UX Design Intern position at Brightwell Dynamics. Due to the overwhelming number of applicants, we regret to inform you that we have decided to move forward with a candidate who is a golden retriever in a tie.\n\nWe were impressed by your portfolio and will keep your information on file in a drawer we never open.\n\nWe wish you the best in your future endeavors.\n\nWarm regards,\nThe Talent Acquisition Synergy Team"},
+{id:9,from:'HexaCorp Careers',addr:'noreply@hexacorp-synergy.example',date:'Tue 12/22/2026 4:30 PM',subj:'Update on your application',body:"Hi Jacob,\n\nAfter careful consideration, we regret to inform you that we will not be moving forward at this time. This decision was extremely difficult and was made by a committee of three vending machines.\n\nPlease apply again in 2031.\n\nBest,\nHexaCorp Early Talent"},
+{id:10,from:'Prince Emberius',addr:'prince.emberius@hotmail.com',date:'Wed 12/23/2026 11:11 PM',subj:'CONFIDENTIAL BUSINESS PROPOSAL (please read)',body:"Dearest Friend,\n\nI am Prince Emberius of the Kingdom of Sandwichia. My fortune of 40,000,000 slices of bread is trapped by the royal toaster and I require a trusted partner in Chapel Hill.\n\nIf you send me one (1) topping, I will return TEN toppings to you, plus a share of the bread.\n\nPlease reply with your name, address, and favorite condiment.\n\nYours in confidence,\nHis Royal Highness Prince Emberius"}
+];
+var cur='inbox', sel=null, read={}, deleted={}, sent=[];
+try{read=JSON.parse(localStorage.getItem('fn_mailread')||'{}');deleted=JSON.parse(localStorage.getItem('fn_maildel')||'{}');}catch(e){}
+function sv(){try{localStorage.setItem('fn_mailread',JSON.stringify(read));localStorage.setItem('fn_maildel',JSON.stringify(deleted));}catch(e){}}
+function $(s){return document.querySelector(s);}
+function items(){
+  if(cur==='inbox')return M.filter(function(m){return !deleted[m.id];});
+  if(cur==='deleted')return M.filter(function(m){return deleted[m.id];});
+  if(cur==='outbox')return sent;
+  return [];
+}
+function render(){
+  var tb=$('#rows'); tb.textContent=''; var it=items(), un=0;
+  M.forEach(function(m){if(!deleted[m.id]&&!read[m.id])un++;});
+  $('#uc').textContent=un?'('+un+')':'';
+  it.forEach(function(m){
+    var tr=document.createElement('tr'); tr.className=(cur==='inbox'&&!read[m.id]?'un ':'')+(sel===m.id?'sel':'');
+    [m.from,m.subj,m.date.replace(/^\w+ /,'')].forEach(function(t){var td=document.createElement('td');td.textContent=t;tr.appendChild(td);});
+    tr.addEventListener('click',function(){open(m.id);}); tb.appendChild(tr);
+  });
+  $('#sc').textContent=it.length+' message(s), '+un+' unread';
+  var m=it.filter(function(x){return x.id===sel;})[0];
+  if(!m){sel=null;$('#hdr').style.display='none';$('#prev').innerHTML='<div id="empty">'+(it.length?'Select a message to read it.':'There are no messages in this folder.')+'</div>';}
+  ['#bRe','#bFw','#bDel'].forEach(function(b){$(b).disabled=!m;});
+  document.querySelectorAll('#folders div[data-f]').forEach(function(d){d.classList.toggle('on',d.getAttribute('data-f')===cur);});
+}
+function open(id){
+  sel=id; read[id]=1; sv();
+  var m=M.concat(sent).filter(function(x){return x.id===id;})[0];
+  var h=$('#hdr'); h.style.display='block'; h.textContent='';
+  [['From:',m.from+(m.addr?' <'+m.addr+'>':'')],['Date:',m.date],['To:','coolguy1987@hotmail.com'],['Subject:',m.subj]].forEach(function(p){
+    var d=document.createElement('div'); var b=document.createElement('b'); b.textContent=p[0]; d.appendChild(b); d.appendChild(document.createTextNode(p[1])); h.appendChild(d);});
+  var pv=$('#prev'); pv.scrollTop=0;
+  if(m.html)pv.innerHTML=m.html; else pv.textContent=m.body;
+  render();
+}
+function dialog(t,html){ $('#dt').textContent=t; $('#dc').innerHTML=html; $('#dlg').classList.add('on'); }
+function close(){ $('#dlg').classList.remove('on'); }
+document.addEventListener('click',function(e){ if(e.target.id==='dx')close(); });
+document.querySelectorAll('#folders div[data-f]').forEach(function(d){d.addEventListener('click',function(){cur=d.getAttribute('data-f');sel=null;render();});});
+$('#bDel').addEventListener('click',function(){ if(sel&&cur==='inbox'){deleted[sel]=1;sv();sel=null;render();} else if(sel&&cur==='deleted'){delete deleted[sel];sv();sel=null;render();} });
+$('#bSR').addEventListener('click',function(){ dialog('Send/Receive','<p>Connecting to mail.hotmail.com...<br>Dialing 555-0142...</p><p><b>Error 678:</b> The remote computer did not answer. Someone is on the phone.</p><button id="dx">OK</button>'); });
+function compose(to,subj,quote){
+  dialog('New Message','To:<input id="ct" value="'+to+'"> Subject:<input id="cs" value="'+subj+'"><textarea id="cb" rows="6">'+quote+'</textarea><button id="cx">Send</button><button id="dx">Cancel</button>');
+  $('#cx').addEventListener('click',function(){
+    var o={id:100+sent.length,from:'To: '+$('#ct').value,addr:'',date:'just now',subj:$('#cs').value||'(no subject)',body:$('#cb').value};
+    sent.push(o); close(); cur='outbox'; sel=null; render();
+    setTimeout(function(){dialog('Send/Receive','<p><b>Error 678:</b> Your message is in the Outbox. The modem is busy. It will be sent never.</p><button id="dx">OK</button>');},200);
+  });
+}
+$('#bNew').addEventListener('click',function(){compose('','','');});
+function cur_m(){return M.filter(function(x){return x.id===sel;})[0];}
+$('#bRe').addEventListener('click',function(){var m=cur_m(); if(m)compose((m.addr||'').replace(/"/g,''),'RE: '+m.subj.replace(/"/g,''),'\n\n----- Original Message -----\n'+(m.body||'').replace(/</g,'&lt;').slice(0,300));});
+$('#bFw').addEventListener('click',function(){var m=cur_m(); if(m)compose('','FW: '+m.subj.replace(/"/g,''),'\n\n----- Forwarded -----\n'+(m.body||'').replace(/</g,'&lt;').slice(0,300));});
+render();
+})();
+</script></body></html>

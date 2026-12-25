@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thursday Fire Night</title>
+<meta name="claude:search" content="A cryptic alternate reality game website for a Thursday fire night scavenger hunt. A glitchy landing page, a corkboard of missing-person posters tied together with red string that zoom in when clicked, nine hidden letters to collect, and a locked door that opens a Google Sites page. Styled like a haunted early-2000s personal homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Rubik+Glitch&family=VT323&family=Pixelify+Sans:wght@400;700&family=Silkscreen:wght@400;700&family=Special+Elite&family=Reenie+Beanie&display=swap" rel="stylesheet">
+<style>
+/* layout idea: a haunted homepage. black void, one long scroll, a big corkboard in the middle, a door at the bottom */
+:root{
+  --ink:#0c0a09; --ember:#ff5a1f; --bile:#d7e33b; --paper:#f3e8c8; --cork:#b4854e; --string:#a3231c; --ash:#9a9288;
+  --f-gothic:'UnifrakturCook','Times New Roman',serif;
+  --f-glitch:'Rubik Glitch','Impact',sans-serif;
+  --f-term:'VT323','Courier New',monospace;
+  --f-pix:'Pixelify Sans','Courier New',monospace;
+  --f-ui:'Silkscreen','Courier New',monospace;
+  --f-type:'Special Elite','Courier New',monospace;
+  --f-hand:'Reenie Beanie','Comic Sans MS',cursive;
+  --u:14px;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html{background:var(--ink);color-scheme:dark}
+html.locked{overflow:hidden}
+body{margin:0;background:var(--ink);color:#e8e1d3;font-family:var(--f-term);font-size:22px;line-height:1.25;overflow-x:hidden;cursor:crosshair}
+body::before{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.09;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation:grain .6s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-4%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(3%,3%)}}
+body::after{content:"";position:fixed;inset:0;z-index:89;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px)}
+a{color:var(--bile)}
+::selection{background:var(--ember);color:#000}
+:focus-visible{outline:2px dashed var(--bile);outline-offset:3px}
+.wrap{width:min(1100px,100% - 32px);margin-inline:auto}
+h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
+</style>
+</head>
+<body>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;padding:8px 16px;border-bottom:1px dashed #3b352f;font-family:var(--f-ui);font-size:12px;letter-spacing:.08em;color:var(--ash);text-transform:uppercase}
+.bar b{color:var(--ember);font-weight:700}
+.marq{overflow:hidden;white-space:nowrap;border-bottom:1px dashed #3b352f;background:#140f0b;color:var(--ember);font-family:var(--f-ui);font-size:13px;padding:6px 0}
+.marq div{display:inline-block;padding-left:100%;animation:marq 38s linear infinite}
+@keyframes marq{to{transform:translateX(-100%)}}
+.hero{padding:7vh 0 6vh;text-align:center;position:relative}
+.hero .pre{font-family:var(--f-ui);font-size:13px;color:var(--ash);letter-spacing:.3em;text-transform:uppercase;margin:0 0 10px}
+.glitch{font-family:var(--f-gothic);font-weight:700;font-size:clamp(64px,17vw,210px);line-height:.9;position:relative;display:inline-block;color:#f1e9d8;text-shadow:0 0 30px rgba(255,90,31,.35)}
+.glitch::before,.glitch::after{content:attr(data-text);position:absolute;inset:0;pointer-events:none}
+.glitch::before{color:var(--ember);transform:translate(4px,0);clip-path:inset(0 0 60% 0);animation:gl1 3.2s infinite steps(1)}
+.glitch::after{color:#3fe0ff;transform:translate(-4px,0);clip-path:inset(55% 0 0 0);animation:gl2 2.6s infinite steps(1);mix-blend-mode:screen}
+@keyframes gl1{0%,86%,100%{clip-path:inset(0 0 100% 0)}88%{clip-path:inset(10% 0 55% 0);transform:translate(8px,0)}92%{clip-path:inset(60% 0 10% 0);transform:translate(-6px,0)}}
+@keyframes gl2{0%,70%,100%{clip-path:inset(100% 0 0 0)}72%{clip-path:inset(30% 0 40% 0);transform:translate(-9px,0)}76%{clip-path:inset(70% 0 5% 0);transform:translate(7px,0)}}
+.fire{font-family:var(--f-glitch);font-size:clamp(34px,8vw,92px);color:var(--ember);margin-top:-4px;transform:rotate(-2deg);display:block}
+.whisper{font-size:26px;max-width:34ch;margin:26px auto 0;color:#d9d1c1;min-height:3.8em}
+.count{margin:22px auto 0;display:inline-flex;gap:14px;align-items:baseline;border:1px solid #4a3a2d;padding:10px 18px;background:#120d0a;font-family:var(--f-ui)}
+.count span{font-size:12px;color:var(--ash);text-transform:uppercase;letter-spacing:.15em}
+.count strong{font-family:var(--f-term);font-size:44px;font-weight:400;color:var(--bile);letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.scroll{display:block;margin-top:34px;font-family:var(--f-ui);font-size:12px;color:var(--ash);letter-spacing:.2em;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(8px)}}
+.eyes{position:fixed;left:14px;bottom:14px;z-index:40;display:flex;gap:6px;pointer-events:none}
+.eye{width:30px;height:38px;border-radius:50%;background:#efe6cf;position:relative;overflow:hidden;box-shadow:0 0 0 2px #000}
+.eye i{position:absolute;width:12px;height:12px;border-radius:50%;background:#000;left:9px;top:13px}
+</style>
+<div class="bar"><a href="directory.html" style="color:inherit">&lt;&lt; back to the directory</a><span>signal: <b>2/5</b></span><span>visitor no. <b id="visitor">000000</b></span><span>last updated: <b>thursday</b></span><span>best viewed in internet explorer 4</span></div>
+<div class="marq"><div>THURSDAY IS COMING // NINE MISSING // THE BUS DOES NOT STOP // DO NOT FEED THE FIDGET SPINNER // THE PIE IS A MAP // THE FIRE REMEMBERS YOUR NAME // NINE MISSING // THURSDAY IS COMING //</div></div>
+<header class="hero wrap">
+  <p class="pre">you are not supposed to be here yet</p>
+  <h1 class="glitch" data-text="Thursday">Thursday</h1>
+  <span class="fire">Fire Night</span>
+  <p class="whisper" id="whisper" data-t="nine people stopped answering their phones. the posters are still up. the fire is not."></p>
+  <div class="count"><span id="cl">until thursday</span><strong id="clock">--:--:--:--</strong></div>
+  <span class="scroll">scroll down. slowly.</span>
+</header>
+
+<style>
+.know{padding:6vh 0}
+.know h2{font-family:var(--f-glitch);font-size:clamp(30px,6vw,56px);color:var(--bile);margin-bottom:18px}
+.know ol{margin:0;padding:0;list-style:none;display:grid;gap:14px;counter-reset:k}
+.know li{counter-increment:k;border-left:3px solid var(--ember);padding:4px 0 4px 16px;font-size:26px;max-width:46ch}
+.know li::before{content:"0" counter(k) " ";font-family:var(--f-ui);font-size:12px;color:var(--ash);vertical-align:middle;margin-right:8px}
+.hid{display:inline-block;position:relative;cursor:help;background:#000;color:#000;padding:0 4px;outline:0}
+.hid::after{content:attr(data-r);position:absolute;left:0;top:0;padding:0 4px;color:var(--bile);white-space:nowrap;opacity:0}
+.hid:hover::after,.hid:focus::after{opacity:1}
+.hid:hover,.hid:focus{background:#1d1a05}
+.small{font-family:var(--f-ui);font-size:11px;color:var(--ash);margin-top:20px;letter-spacing:.1em}
+</style>
+<section class="know wrap">
+  <h2>what we know</h2>
+  <ol>
+    <li>it started with a bus. a passenger saw a <span class="hid" tabindex="0" data-r="fidget spinner">XXXXXXXXXXXXXXX</span> and then nothing.</li>
+    <li>a circle of light over campus. twice. both times someone was <span class="hid" tabindex="0" data-r="walking home">XXXXXXXXXXX</span>.</li>
+    <li>a stage in a backyard. no audience. a guy named Jake Brown standing on it like he'd been waiting.</li>
+    <li>every poster has a phone number at the bottom. the number rings. nobody on this site has been brave enough to say what picks up.</li>
+    <li>the only day that still answers is <span class="hid" tabindex="0" data-r="the one you're counting down to">XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX</span>.</li>
+  </ol>
+  <p class="small">tip: some words are not finished being deleted. hover them. phone users, tap.</p>
+</section>
+
+<style>
+.boardsec{padding:6vh 0 8vh;background:linear-gradient(#0c0a09,#16100b 12%,#16100b 88%,#0c0a09)}
+.boardsec h2{font-family:var(--f-glitch);font-size:clamp(34px,7vw,72px);color:var(--ember);text-align:center}
+.boardsec .sub{text-align:center;font-size:24px;color:var(--ash);margin:8px auto 22px;max-width:48ch}
+.tray{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:0 auto 22px}
+.tray .slot9{width:42px;height:54px;border:2px dashed #5a4a3a;display:grid;place-items:center;font-family:var(--f-gothic);font-weight:700;font-size:34px;color:var(--bile);position:relative;background:#0c0a09}
+.tray .slot9 small{position:absolute;bottom:-17px;left:0;right:0;text-align:center;font-family:var(--f-ui);font-size:9px;color:#6d6358}
+.tray .slot9.on{border-style:solid;border-color:var(--bile);box-shadow:0 0 14px rgba(215,227,59,.35)}
+.trayline{text-align:center;font-family:var(--f-ui);font-size:11px;color:var(--ash);letter-spacing:.14em;margin:0 0 30px;min-height:1.4em;text-transform:uppercase}
+.frame{width:min(1640px,100% - 16px);margin-inline:auto;border:clamp(8px,1.6vw,20px) solid #e6c48f;border-color:#efd3a1 #c9a26a #b38a52 #d8b57d;background:#000;box-shadow:0 20px 60px #000,inset 0 0 0 2px #7a5a30;transition:filter .5s}
+.frame.away{filter:blur(4px) brightness(.35)}
+.cork{position:relative;width:100%;aspect-ratio:1622/1100;overflow:hidden;
+  background:
+   radial-gradient(circle at 20% 30%,rgba(90,55,20,.5) 0 2px,transparent 3px) 0 0/23px 29px,
+   radial-gradient(circle at 70% 60%,rgba(255,220,160,.35) 0 2px,transparent 3px) 0 0/31px 19px,
+   radial-gradient(circle at 40% 80%,rgba(70,40,10,.45) 0 1.5px,transparent 2.5px) 0 0/17px 21px,
+   var(--cork)}
+.strings{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}
+.poster .pin{display:none}
+.clone .pin{display:block}
+.decor{position:absolute;left:5.5%;top:11.5%;display:grid;grid-template-columns:repeat(5,calc(var(--u)*1.1));gap:calc(var(--u)*.9) calc(var(--u)*.7)}
+.decor i{width:calc(var(--u)*1.1);height:calc(var(--u)*1.1);border-radius:50%;box-shadow:inset -2px -3px 0 rgba(0,0,0,.3),2px 3px 4px rgba(0,0,0,.4)}
+.poster{position:absolute;background:#f3e8c8;color:#1a1612;font-family:var(--f-pix);padding:calc(var(--u)*var(--k,1)*.6);box-shadow:2px 4px 8px rgba(0,0,0,.45);overflow:hidden;cursor:zoom-in;border:0;text-align:left;--s:calc(var(--u)*var(--k,1));transition:filter .2s,box-shadow .2s;font-size:calc(var(--s)*.7);line-height:1.15;display:block;padding-bottom:calc(var(--s)*2)}
+.poster:hover{filter:brightness(1.07) contrast(1.05);box-shadow:0 0 0 3px var(--bile),2px 6px 14px rgba(0,0,0,.6);z-index:5}
+.poster.seen::after{content:"";position:absolute;right:calc(var(--s)*.5);top:calc(var(--s)*.5);width:calc(var(--s)*.9);height:calc(var(--s)*.9);border-radius:50%;background:var(--string);opacity:.0}
+.poster .pin{position:absolute;left:50%;top:calc(var(--s)*.3);width:calc(var(--s)*1.1);height:calc(var(--s)*1.1);margin-left:calc(var(--s)*-.55);border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff7a6e,#b3211a 60%,#6c0f0b);box-shadow:1px 2px 3px rgba(0,0,0,.5)}
+.poster h3{font-size:calc(var(--s)*2.5);font-weight:700;text-align:center;margin-top:calc(var(--s)*.5);letter-spacing:-.01em}
+.poster h4{font-size:calc(var(--s)*.95);font-weight:400;text-align:center;margin:0 0 calc(var(--s)*.5)}
+.poster .row{display:flex;gap:calc(var(--s)*.6);align-items:flex-start}
+.photo{flex:0 0 38%;aspect-ratio:3/4;background:radial-gradient(circle at 50% 36%,#2b2b2b 0 22%,transparent 23%),radial-gradient(ellipse at 50% 100%,#2b2b2b 0 48%,transparent 49%),repeating-radial-gradient(circle at 0 0,#8d8a82 0 1px,#c9c5ba 1px 3px);background-size:cover;filter:grayscale(1) contrast(1.2)}
+.photo.holo{background:conic-gradient(from 20deg,#ff6ec7,#ffe66e,#6effb2,#6ec9ff,#c76eff,#ff6ec7);filter:none;position:relative}
+.photo.holo::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.7) 45%,transparent 60%);animation:sheen 3s ease-in-out infinite}
+@keyframes sheen{0%{transform:translateX(-80%)}100%{transform:translateX(80%)}}
+.poster dl{margin:0;font-size:.78em;flex:1;min-width:0}
+.poster dl div{margin-bottom:calc(var(--s)*.28)}
+.poster dt{display:none}
+.poster h5{font-size:calc(var(--s)*.8);text-decoration:underline;text-align:center;margin:calc(var(--s)*.6) 0 calc(var(--s)*.25);font-weight:400}
+.poster .story{margin:0;font-size:.8em;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.poster .call{position:absolute;left:0;right:0;bottom:calc(var(--s)*.4);text-align:center;font-size:.8em;text-decoration:underline;background:#f3e8c8}
+.poster.big .ghost{position:absolute;font-family:var(--f-pix);font-weight:700;font-size:calc(var(--s)*2.5);white-space:nowrap;color:#111;opacity:.9;pointer-events:none}
+.poster.scrap{background:repeating-linear-gradient(#fbf7ea 0 calc(var(--s)*1.1),#9bb3d6 calc(var(--s)*1.1) calc(var(--s)*1.15));font-family:var(--f-hand);border:2px solid #111;padding:calc(var(--s)*.9) calc(var(--s)*.7)}
+.poster.scrap p{margin:0;font-size:calc(var(--s)*1.15);line-height:1.05;color:#233;transform:rotate(-3deg)}
+.poster.scrap .pin{top:calc(var(--s)*-.1)}
+.poster.img{padding:0;background:none;box-shadow:none;overflow:visible;filter:drop-shadow(2px 4px 5px rgba(0,0,0,.5))}
+.poster.img:hover{filter:drop-shadow(0 0 5px var(--bile)) drop-shadow(0 0 2px var(--bile)) brightness(1.06)}
+.poster.img img{display:block;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none}
+.poster.img .pin{top:calc(var(--s)*.1);z-index:1}
+.clone.poster.img,.clone.poster.img:hover{box-shadow:none;filter:drop-shadow(0 18px 40px #000)}
+.hint{position:absolute;right:2%;bottom:2%;font-family:var(--f-ui);font-size:calc(var(--u)*.55);color:rgba(60,35,10,.6);transform:rotate(-3deg);pointer-events:none}
+
+/* zoom overlay */
+#ov{position:fixed;inset:30px 0 38px 0;z-index:60;visibility:hidden;opacity:0;transition:opacity .45s,visibility .45s}
+#ov.on{visibility:visible;opacity:1}
+#ov .dim{position:absolute;inset:0;background:radial-gradient(circle at 30% 50%,rgba(20,10,4,.82),rgba(0,0,0,.97))}
+.ovwrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:40px 8px 8px}
+#slot{flex:none}
+.clone{z-index:62;pointer-events:none;transition:transform .75s cubic-bezier(.2,.8,.2,1);transform-origin:50% 50%;box-shadow:0 20px 60px #000,0 0 0 2px #000;cursor:default}
+.clone.poster:hover{filter:none}
+.panel{position:relative;z-index:63;width:min(520px,calc(100vw - 16px));flex:none;overflow:auto;border:2px solid var(--ember);background:#0f0b08;padding:9px 10px 8px;box-shadow:0 0 40px rgba(255,90,31,.2)}
+.panel .file{font-family:var(--f-ui);font-size:8px;letter-spacing:.16em;color:var(--ash);margin:0 0 6px;text-transform:uppercase}
+.panel h2{font-family:var(--f-gothic);font-weight:700;font-size:21px;line-height:1;color:#f1e9d8;margin:0 0 7px}
+.panel .full{font-family:var(--f-type);font-size:13px;line-height:1.4;color:#d8cfbd;margin:0 0 10px}
+.panel .clue{font-size:15px;line-height:1.1;color:var(--bile);margin:0 0 8px;border-left:2px solid var(--bile);padding-left:6px}
+.smudge{display:block;width:100%;font-family:var(--f-ui);font-size:8px;letter-spacing:.08em;text-transform:uppercase;color:#e8e1d3;background:repeating-linear-gradient(45deg,#1b1511 0 8px,#241b15 8px 16px);border:2px dashed #6d5846;padding:7px;cursor:pointer;margin-bottom:8px}
+.smudge:hover{border-color:var(--bile)}
+.smudge.got{border-style:solid;border-color:var(--bile);background:#14150a;cursor:default}
+.smudge .L{font-family:var(--f-gothic);font-weight:700;font-size:32px;line-height:1;color:var(--bile);display:block;letter-spacing:0}
+.nav{display:flex;gap:8px;justify-content:space-between;margin-top:6px}
+.nav button,.nb,.xbtn{font-family:var(--f-ui);font-size:8px;letter-spacing:.06em;text-transform:uppercase;background:transparent;color:#e8e1d3;border:1px solid #6d5846;padding:5px 6px;cursor:pointer}
+.nav button:hover,.nb:hover,.xbtn:hover{background:var(--ember);color:#000;border-color:var(--ember)}
+.panel .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:5px}
+.panel .top h2{margin:0}
+.panel .top .file{margin:0}
+.panel .act{display:flex;gap:6px;align-items:stretch}
+.panel .act .smudge{flex:1;margin:0;padding:5px 8px;display:flex;align-items:center;justify-content:center;gap:8px}
+.panel .act .smudge .L{display:inline;font-size:22px}
+.panel .act .nb{flex:none}
+.panel .act #next{margin-left:auto}
+.panel .clue{margin-bottom:7px}
+.xbtn{position:fixed;right:14px;top:14px;z-index:70;background:#000;font-size:14px}
+</style>
+<section class="boardsec" id="board-section">
+  <div class="wrap">
+    <h2>the board</h2>
+    <p class="sub">somebody pinned nine posters to one man. tap a poster. look closer than you want to.</p>
+    <div class="tray" id="tray" aria-label="letters found so far"></div>
+    <p class="trayline" id="trayline">letters found: 0 / 9</p>
+  </div>
+  <div class="frame" id="frame"><div class="cork" id="cork">
+    <svg class="strings" id="strings" viewBox="0 0 1622 1100" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <div class="decor" aria-hidden="true"><i style="background:#e5383b"></i><i style="background:#f4d03f"></i><i style="background:#f4d03f"></i><i style="background:#2e9b4a"></i><i style="background:#2e9b4a"></i><i style="background:#e5383b"></i><i style="background:#fff"></i><i style="background:#fff"></i><i style="background:#2b72d6"></i><i style="background:#2b72d6"></i></div>
+    <span class="hint">( it all leads to the middle )</span>
+  </div></div>
+  <div class="wrap" style="margin-top:22px"><p style="font:15px/1.5 'Special Elite','Courier New',monospace;color:#b9b1a0;max-width:64ch;margin:0 auto;text-align:center">notice: the people on this board are recurring persons of interest, chosen from historical attendance records and general suspicious behavior. everyone else who ever stood near the fire is also on file. absence from the board is not innocence, exclusion, or unimportance. the fire remembers everyone.</p></div>
+</section>
+
+<div id="ov" aria-hidden="true" role="dialog" aria-label="poster close-up">
+  <div class="dim" id="dim"></div>
+  <div class="ovwrap">
+    <div id="slot"></div>
+    <aside class="panel" id="panel"></aside>
+  </div>
+  <button class="xbtn" id="x" type="button">close [esc]</button>
+</div>
+
+<style>
+.door{padding:8vh 0 10vh;text-align:center}
+.door h2{font-family:var(--f-gothic);font-weight:700;font-size:clamp(46px,10vw,120px);line-height:.95;color:#f1e9d8}
+.door p{font-size:24px;max-width:40ch;margin:14px auto 22px;color:#d0c7b6}
+.flame{display:block;width:120px;height:150px;margin:20px auto 8px;filter:drop-shadow(0 0 18px rgba(255,90,31,.7))}
+.flame path{transform-origin:50% 100%;animation:flick .7s ease-in-out infinite alternate}
+.flame path:nth-child(2){animation-duration:.5s;animation-delay:-.2s}
+.flame path:nth-child(3){animation-duration:.9s}
+@keyframes flick{0%{transform:scale(1,1) skewX(0)}100%{transform:scale(.92,1.1) skewX(4deg)}}
+.dform{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 auto}
+.dform input{font-family:var(--f-term);font-size:30px;letter-spacing:.3em;text-transform:uppercase;text-align:center;width:min(380px,100%);background:#000;color:var(--bile);border:2px solid #5a4a3a;padding:8px 10px}
+.dform input::placeholder{color:#4a4238;letter-spacing:.2em}
+.dform button{font-family:var(--f-ui);font-size:14px;letter-spacing:.12em;text-transform:uppercase;background:var(--ember);color:#000;border:0;padding:0 22px;cursor:pointer;min-height:48px}
+.dform button:hover{background:var(--bile)}
+.reply{min-height:2.6em;margin-top:16px;font-family:var(--f-type);font-size:16px;color:var(--ember)}
+#reveal{display:none;margin:6px auto 0;max-width:640px;text-align:left}
+.door.open #reveal{display:block}
+.rv-top{font-family:var(--f-ui);font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--ash);text-align:center;margin:0 0 14px}
+.rv{margin:0 0 16px;display:grid;gap:10px}
+.rv>div{display:grid;grid-template-columns:7.5ch 1fr;gap:16px;align-items:baseline;border-bottom:1px dashed #3b352f;padding-bottom:8px}
+.rv dt{font-family:var(--f-ui);font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--ember)}
+.rv dd{margin:0;font-family:var(--f-gothic);font-weight:700;font-size:clamp(30px,6vw,52px);line-height:1;color:#f1e9d8;min-height:1em}
+.rv dd.typing::after{content:"_";color:var(--bile);animation:blink .7s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.rv-end{font-size:24px;text-align:center;color:#d0c7b6;margin:0 auto 18px;opacity:0;transition:opacity 1s}
+.rv-end.on{opacity:1}
+#doorlink{display:none;margin-top:4px;opacity:0;transition:opacity 1s;font-family:var(--f-glitch);font-size:clamp(28px,6vw,56px);color:var(--ink);background:var(--bile);padding:10px 22px;text-decoration:none;transform:rotate(-1.5deg)}
+#doorlink:hover{background:var(--ember)}
+.door.open #doorlink{display:inline-block}
+#doorlink.on{opacity:1}
+.door.open .dform{display:none}
+footer{border-top:1px dashed #3b352f;padding:22px 16px 80px;text-align:center;font-family:var(--f-ui);font-size:11px;color:#6d6358;letter-spacing:.1em;text-transform:uppercase}
+footer a{color:#6d6358}
+</style>
+<section class="door" id="door">
+  <div class="wrap">
+    <svg class="flame" viewBox="0 0 120 150" aria-hidden="true"><path d="M60 4C72 36 104 52 104 98c0 28-20 48-44 48S16 126 16 98C16 76 30 66 36 48c10 12 14 18 18 18C52 44 52 24 60 4z" fill="#ff5a1f"/><path d="M60 52c8 22 30 32 30 56 0 18-14 32-30 32s-30-14-30-32c0-14 8-22 12-32 6 8 9 12 12 12-2-14 0-24 6-36z" fill="#ffb02e"/><path d="M60 96c4 12 16 16 16 30 0 10-8 18-16 18s-16-8-16-18c0-8 4-12 6-18 4 4 6 6 8 6-1-8 0-12 2-18z" fill="#fff2b0"/></svg>
+    <h2>the door</h2>
+    <p>nine letters, in the order they vanished. say the word. the fire will let you in.</p>
+    <form class="dform" id="dform" autocomplete="off">
+      <input id="code" name="code" type="text" maxlength="24" placeholder="_ _ _ _ _ _ _ _ _" aria-label="secret word">
+      <button type="submit">knock</button>
+    </form>
+    <div class="reply" id="reply" aria-live="polite"></div>
+    <div id="reveal" aria-live="polite">
+      <p class="rv-top">door: open</p>
+      <p class="rv-end" id="rvend">the nine were only the first room. there is a bureau on the other side, and it has been watching you read this.</p>
+      <a id="doorlink" href="bureau.html">walk through &rarr;</a>
+    </div>
+    </div>
+  </div>
+</section>
+<footer>
+  &copy; nobody // this page was found, not made
+</footer>
+<div class="eyes" aria-hidden="true"><div class="eye"><i></i></div><div class="eye"><i></i></div></div>
+<!-- the bus never stops at the third pin. -->
+
+<script src="skull.js"></script>
+<script src="games.js"></script>
+<script>
+/* ---------- EDIT ME: all poster content lives here ---------- */
+const BW=1622, BH=1100;
+const SECRET64='RklSRU5JR0hU';   // base64 of the code word (FIRENIGHT). change with btoa('NEWWORD')
+const CALL='Call...: ###-###-#### with information'; // phone number is redacted on purpose
+const POSTERS=[
+ {type:'poster',name:'Chris Wirtz',img:'img/chris.webp',ratio:0.7881,pin:0,x:376,y:140,w:215,h:270,rot:-1,order:2,letter:'I',photo:'',
+  fields:['Age...: 20','TFN Stamps...: 3','Streams Crossed...: Many','Cigarettes...: Only when drunk'],
+  story:'After a poker game he cooked and ate stolen steaks. Then a portal appeared in front of his golf cart, teleporting him to a mysterious circle of chairs.',
+  clue:'chairs in a circle. one is always empty. it is never his.'},
+ {type:'poster',name:'Casey Joura',img:'img/casey.webp',ratio:0.7881,pin:0,x:115,y:281,w:215,h:270,rot:1.2,order:1,letter:'F',photo:'',
+  fields:['Spelling Bee...: 1st','TFN Pizzas and drinks: Many','TFN Stamps...: 4','JF\'s dated...: 1'],
+  story:'She was walking home when suddenly a circle of light beamed in the sky. She knew that the bad guy had been called. She threw her scooter at the sky and flew into the wind towards a certain backyard.',
+  clue:'the light had a shape. count the corners.'},
+ {type:'poster',name:'Jack FrenchLastName',img:'img/jack.webp',ratio:0.7765,pin:1,x:148,y:657,w:215,h:275,rot:-1.3,order:9,letter:'T',photo:'',
+  fields:['Hangovers/Flu at Friendsgivings...: 1+','Coffee spots in Raleigh tried...: Nearly all','TFN Stamps...: 3','CJ\'s dated...: 1'],
+  story:'Jack was walking around the mostly brick campus that is NC State when he heard a voice in the air. "Thursday what do you think gosh!" it replied.',
+  clue:'the voice asked a question. you already know your answer.'},
+ {type:'poster',name:'Ben Chesser',img:'img/ben.webp',ratio:0.7732,pin:1,x:480,y:709,w:200,h:255,rot:.8,order:8,letter:'H',photo:'',
+  fields:['Age...: Old','Sex...: Works at Apple HQ','TFN Stamps...: 5','Trump Impression...: Great','Eyes...: Lovely'],
+  story:'He was travelling to Tim Apple\'s headquarters when in the blink of an eye he wasn\'t there anymore. He appeared in a backyard with a stage from north street and a guy named Jake Brown.',
+  clue:'a stage in a backyard. who was the audience?'},
+ {type:'poster',name:'Kyle Bublic',img:'img/kyle.webp',ratio:0.7732,pin:1,x:819,y:725,w:220,h:280,rot:-.6,order:7,letter:'G',photo:'',
+  fields:['El Gigante Time...: 12 mins','Iphone Duos...: 1','TFN Stamps...: 5','Birthplace...: Wilson','# of Alt Protein clubs joined...: 1'],
+  story:'He, "The guy from Instagram," was last seen by a bus passenger. The bus passenger explained, "He was holding one leaf and one fidget spinner. Demanding for the back of the bus." Then in a flash he disappeared leaving a beautifully drawn logo of something called Thursday Fire Night.',
+  clue:'the bus stops where the fire starts.'},
+ {type:'poster',name:'Reese Reule',img:'img/reese.webp',ratio:0.7888,pin:0,x:1108,y:725,w:215,h:275,rot:1,order:5,letter:'N',photo:'',
+  fields:['Age...: 19','Birds Given...: Too many','Nicknames in College...: 18','Future Job...: The aunt at the family gathering that wants to do a bluegrass jam'],
+  story:'She was on her way to her 5th jam this week after she came from a band practice. She was listening to Tony Rice as she noticed a green backpack in the middle of the road. She darted towards it, but before she got to it, she vanished. A note remained in her place, "It was Jaden."',
+  clue:'Bluegraaaaaa\'s instagram Reel Demon'},
+ {type:'poster',name:'The Pie Dudes',img:'img/pie.webp',ratio:0.7888,pin:0,x:1280,y:413,w:215,h:265,rot:-1,order:6,letter:'I',photo:'',
+  fields:['Bags without reaches...: 0','Dunks...: 0 (more soon)','Scholarships for ceramics in South Korea and Japan...: 1','Piedudes...: RULE!'],
+  story:'Last spotted coming back from their respective finals in festive sweaters. Stuart and Julian were both one-handed and had big burritos. Stuart was wearing a bee suit with a bee tie, Julian a bleach-dyed t-shirt.',
+  clue:'the pie is a lie. the crust is a map.'},
+ {type:'poster',name:'Maggie and Lily',img:'img/maggie.webp',ratio:0.7881,pin:0,x:1046,y:220,w:215,h:270,rot:.9,order:3,letter:'R',photo:'',
+  fields:['Books read...: Too darn many','TFN Stamps...: 2','Pets...: Fish and Cat','Alien Sightings...: (Probably)'],
+  story:'With most likely fake EMFs in their hands from a ghost hunting kit they bought online, they were last seen heading towards the most haunted place on campus. The basement, until a beam of light from the heavens swept them up.',
+  clue:'check the basement. then check it again at night.'},
+  {type:'poster',name:'Rachel',img:'img/rachel.webp',ratio:0.7719,pin:1,x:1325,y:117,w:200,h:255,rot:-.7,order:4,letter:'E',photo:'',
+  fields:['Trivia Knowledge...: Dense','TFN Stamps...: 4','Birthplace...: Asheville','Instruments mastered...: All of them','Graveyard Seances...: 1'],
+  story:'She was leaving the door open so her roommates cat would leave as payback for the "spray paint incident" when she heard a knock in the murder shed. As she walked towards it, she noticed in the corner of her eye a flame, she vanished, only leaving branches spelling TFN.',
+  clue:'the branches spelled three letters. the shed has a fourth.'},
+ {type:'center',name:'Jake Brown',img:'img/jake.webp',ratio:0.8427,pin:1,x:642,y:180,w:366,h:465,rot:0,order:0,letter:'',photo:'',
+  fields:['TFN Location...: ?????','TFN Time...: ?????','TFN Stamps...: ????','Birthplace...: Wilson','# of Alt Protein clubs joined...: ?'],
+  story:'He, "The guy from Instagram," was last seen by a bus passenger. The bus passenger explained, "He was holding one leaf and one fidget spinner. Demanding for the back of the bus." Then in a flash he disappeared leaving a beautifully drawn logo of something called Thursday Fire Night.',
+  clue:'nine strings. one pin. whoever tied them wants you to follow every one.'},
+ {type:'scrap',name:'Pinned note, no name',x:1112,y:542,w:87,h:140,rot:2,order:0,letter:'',
+  mini:'thursday. fire. the 9 go in the order they vanished',
+  story:'A torn notebook page, pinned in the one spot nobody was looking. The handwriting is rushed. It reads: "thursday. fire. the nine go in the order they vanished. do not tell kyle."',
+  clue:'the poster tells you when each one vanished. the tray tells you where it goes.'}
+];
+let CENTER={x:827,y:187};
+
+/* ---------- board ---------- */
+const $=s=>document.querySelector(s);
+const cork=$('#cork'), frame=$('#frame'), ov=$('#ov'), slot=$('#slot'), panel=$('#panel');
+let found={}; try{found=JSON.parse(localStorage.getItem('fn_found')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('fn_found',JSON.stringify(found))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function setU(){document.documentElement.style.setProperty('--u',(cork.clientWidth/100)+'px')}
+setU(); addEventListener('resize',setU);
+
+function posterHTML(p){
+  if(p.img) return '<img src="'+p.img+'" alt="Missing poster: '+esc(p.name)+'" draggable="false">'+(p.pin?'':'<div class="pin"></div>');
+  if(p.type==='scrap') return '<div class="pin"></div><p>'+esc(p.mini)+'</p>';
+  const photo=p.photo?'style="background-image:url('+esc(p.photo)+');background-size:cover"':'';
+  const ghost=p.type==='center'?'<span class="ghost" style="left:-3%;top:20%;transform:rotate(-38deg)">Missing</span><span class="ghost" style="left:42%;top:26%;transform:rotate(34deg) scaleX(-1)">Missing</span><span class="ghost" style="left:20%;top:62%;transform:rotate(-14deg)">Mi&#x0338;ssing</span>':'';
+  const vanish=p.order?'<div>Vanished...: #'+p.order+'</div>':'';
+  return '<div class="pin"></div><h3>Missing</h3><h4>Stranger Abduction</h4>'
+   +'<div class="row"><div class="photo'+(p.type==='center'?' holo':'')+'" '+photo+'></div><dl><div>Name...: '+esc(p.name)+'</div>'+p.fields.slice(0,3).map(f=>'<div>'+esc(f)+'</div>').join('')+vanish+'</dl></div>'
+   +'<h5>Circumstances</h5><p class="story">'+esc(p.story)+'</p><div class="call">'+esc(CALL)+'</div>'+ghost;
+}
+const svg=$('#strings'); let strings='';
+const BIG=1.12;
+const NUDGE={'Ben Chesser':[0,52],'Kyle Bublic':[0,30],'Maggie and Lily':[10,-20],'The Pie Dudes':[30,0],'Reese Reule':[0,15],'Rachel':[0,-15]}; // x,y shifts after scaling, to keep posters from overlapping
+POSTERS.forEach(p=>{ if(p.ratio) p.h=p.w/p.ratio; p.x-=p.w*(BIG-1)/2; p.y-=p.h*(BIG-1)/2; p.w*=BIG; p.h*=BIG; const n=NUDGE[p.name]; if(n){p.x+=n[0]; p.y+=n[1]} });
+{const c=POSTERS.find(q=>q.type==='center'); CENTER={x:c.x+c.w/2,y:c.y+c.h*.02};}
+POSTERS.forEach((p,i)=>{
+  const el=document.createElement('button'); el.type='button';
+  el.className='poster'+(p.img?' img':'')+(p.type==='center'?' big':'')+(p.type==='scrap'?' scrap':'');
+  el.style.cssText='left:'+(p.x/BW*100)+'%;top:'+(p.y/BH*100)+'%;width:'+(p.w/BW*100)+'%;height:'+(p.h/BH*100)+'%;transform:rotate('+p.rot+'deg);--k:'+(p.w/215)+';z-index:'+(p.type==='center'?3:2);
+  el.setAttribute('aria-label','Open poster: '+p.name);
+  el.innerHTML=posterHTML(p); cork.appendChild(el); p.el=el;
+  el.addEventListener('click',()=>openP(i));
+  if(p.type!=='center'){
+    const px=p.x+p.w/2, py=p.y+(p.type==='scrap'?6:(p.img&&p.pin?p.h*.02:10)), mx=(px+CENTER.x)/2, my=(py+CENTER.y)/2+28;
+    strings+='<path d="M'+CENTER.x+' '+CENTER.y+' Q'+mx+' '+my+' '+px+' '+py+'" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="5" transform="translate(3,5)"/><path d="M'+CENTER.x+' '+CENTER.y+' Q'+mx+' '+my+' '+px+' '+py+'" fill="none" stroke="#a3231c" stroke-width="3" stroke-dasharray="9 2"/>';
+  }
+});
+let pins='';
+POSTERS.forEach(p=>{ if(p.type==='center'){pins+=pinSVG(CENTER.x,CENTER.y,11);return}
+  const px=p.x+p.w/2, py=p.y+(p.type==='scrap'?6:(p.img&&p.pin?p.h*.02:10)); pins+=pinSVG(px,py,p.img&&p.pin?8.5:7.5); });
+function pinSVG(x,y,r){return '<circle cx="'+(x+2)+'" cy="'+(y+4)+'" r="'+r+'" fill="rgba(0,0,0,.4)"/><circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="url(#pg)"/>'}
+svg.innerHTML='<defs><radialGradient id="pg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff8a7e"/><stop offset=".55" stop-color="#b3211a"/><stop offset="1" stop-color="#6c0f0b"/></radialGradient></defs>'+strings+pins;
+
+/* ---------- letter tray ---------- */
+const tray=$('#tray');
+for(let n=1;n<=9;n++){const d=document.createElement('div');d.className='slot9';d.id='s'+n;d.innerHTML='<small>#'+n+'</small>';tray.appendChild(d)}
+function drawTray(){
+  let c=0;
+  POSTERS.forEach(p=>{ if(p.letter&&found[p.order]){const s=$('#s'+p.order);s.classList.add('on');s.firstChild&&0;s.dataset.l=p.letter;s.innerHTML=p.letter+'<small>#'+p.order+'</small>';c++} });
+  $('#trayline').textContent=c===9?'all nine. read the letters in order. that word is a KEY. type it into FireChat. (the door at the bottom wants it too.)':'letters found: '+c+' / 9';
+}
+drawTray();
+
+/* ---------- zoom overlay ---------- */
+let cur=-1, clone=null, closeT=0;
+function slotSize(p){
+  const vw=innerWidth, vh=innerHeight-68, ratio=p.w/p.h;
+  const maxW=vw-16, maxH=vh-40-8-8-panel.offsetHeight-8;
+  const w=Math.min(maxW,maxH*ratio); slot.style.width=w+'px'; slot.style.height=(w/ratio)+'px';
+}
+function fillPanel(i){
+  const p=POSTERS[i];
+  let smudge='';
+  if(p.letter){
+    const got=found[p.order];
+    smudge='<button type="button" class="smudge'+(got?' got':'')+'" id="smudge">'+(got?'<span class="L">'+p.letter+'</span> letter #'+p.order+' of 9 pocketed':'something is smudged out. rub it.')+'</button>';
+  }
+  panel.innerHTML='<div class="top"><h2>'+esc(p.name)+'</h2><p class="file">file '+String(i+1).padStart(2,'0')+' of '+POSTERS.length+'</p></div>'
+   +(p.img?'':'<p class="full">'+esc(p.story)+'</p>')+'<p class="clue">'+esc(p.clue)+'</p>'
+   +'<div class="act"><button type="button" class="nb" id="prev">&larr; prev</button>'+smudge+'<button type="button" class="nb" id="next">next &rarr;</button></div>';
+  $('#prev').onclick=()=>openP((i+POSTERS.length-1)%POSTERS.length);
+  $('#next').onclick=()=>openP((i+1)%POSTERS.length);
+  const sm=$('#smudge');
+  if(sm&&!found[p.order]) sm.onclick=()=>{ fireGame.scratch({label:'something is behind the smudge'}).then(ok=>{ if(ok){found[p.order]=1;save();drawTray();fillPanel(i)} }) };
+}
+function openP(i){
+  clearTimeout(closeT);
+  const p=POSTERS[i], cr=cork.getBoundingClientRect(), k=cr.width/BW;
+  const r={l:cr.left+p.x*k,t:cr.top+p.y*k,w:p.w*k,h:p.h*k};
+  cur=i; fillPanel(i); slotSize(p);
+  document.documentElement.classList.add('locked'); frame.classList.add('away');
+  ov.classList.add('on'); ov.setAttribute('aria-hidden','false');
+  const s=slot.getBoundingClientRect();
+  if(clone) clone.remove();
+  const c=p.el.cloneNode(true); c.removeAttribute('aria-label'); c.tabIndex=-1;
+  c.classList.add('clone');
+  c.style.cssText=p.el.style.cssText+';position:fixed;margin:0;left:'+r.l+'px;top:'+r.t+'px;width:'+r.w+'px;height:'+r.h+'px;transition:none;transform:translate(0px,0px) scale(1) rotate('+p.rot+'deg)';
+  ov.insertBefore(c,ov.querySelector('.ovwrap')); clone=c; c.offsetWidth;
+  const dx=(s.left+s.width/2)-(r.l+r.w/2), dy=(s.top+s.height/2)-(r.t+r.h/2);
+  c.style.transition=''; c.style.transform='translate('+dx+'px,'+dy+'px) scale('+(s.width/r.w)+') rotate(0deg)';
+  c.dataset.back='translate(0px,0px) scale(1) rotate('+p.rot+'deg)';
+}
+function closeP(){
+  if(cur<0) return; cur=-1;
+  if(clone) clone.style.transform=clone.dataset.back;
+  ov.classList.remove('on'); ov.setAttribute('aria-hidden','true'); frame.classList.remove('away');
+  closeT=setTimeout(()=>{if(clone){clone.remove();clone=null} document.documentElement.classList.remove('locked')},650);
+}
+$('#x').onclick=closeP; $('#dim').onclick=closeP;
+addEventListener('keydown',e=>{
+  if(cur<0) return;
+  if(e.key==='Escape') closeP();
+  if(e.key==='ArrowRight') openP((cur+1)%POSTERS.length);
+  if(e.key==='ArrowLeft') openP((cur+POSTERS.length-1)%POSTERS.length);
+});
+
+/* ---------- the door ---------- */
+const BAD=['wrong. but it noticed you tried.','the fire does not know that word.','try again. the bus is waiting.','not yet. somebody is still missing.','that is not what they called it.'];
+$('#dform').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=$('#code').value.replace(/[^a-z]/gi,'').toUpperCase(), r=$('#reply');
+  if(btoa(v)===SECRET64){ r.textContent=''; $('#door').classList.add('open'); openDoor(); }
+  else r.textContent=v?BAD[Math.floor(Math.random()*BAD.length)]:'say something.';
+});
+
+function openDoor(){
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  setTimeout(()=>$('#rvend').classList.add('on'),reduce?0:400);
+  setTimeout(()=>$('#doorlink').classList.add('on'),reduce?0:1600);
+}
+
+/* ---------- atmosphere ---------- */
+$('#visitor').textContent=String(Math.floor(Math.random()*9000)+1000).padStart(6,'0');
+(function clock(){
+  const now=new Date(), t=new Date(now); t.setHours(0,0,0,0);
+  const add=(4-now.getDay()+7)%7; t.setDate(t.getDate()+add);
+  const el=$('#clock');
+  if(now.getDay()===4){ el.textContent='IT IS THURSDAY'; $('#cl').textContent='status'; return; }
+  const d=t-now, p=n=>String(n).padStart(2,'0');
+  el.textContent=p(Math.floor(d/864e5))+':'+p(Math.floor(d/36e5)%24)+':'+p(Math.floor(d/6e4)%60)+':'+p(Math.floor(d/1e3)%60);
+  setTimeout(clock,1000);
+})();
+(function scramble(){
+  const el=$('#whisper'), txt=el.dataset.t;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=txt;return}
+  const g='#%&@?/\\<>01', t0=performance.now();
+  (function f(now){
+    const n=Math.min(1,(now-t0)/2200), cut=Math.floor(txt.length*n);
+    el.textContent=txt.slice(0,cut)+txt.slice(cut).replace(/[^ ]/g,()=>g[Math.floor(Math.random()*g.length)]);
+    if(n<1) requestAnimationFrame(f); else el.textContent=txt;
+  })(t0);
+})();
+addEventListener('pointermove',e=>{
+  document.querySelectorAll('.eye').forEach(eye=>{
+    const b=eye.getBoundingClientRect(), a=Math.atan2(e.clientY-(b.top+b.height/2),e.clientX-(b.left+b.width/2));
+    eye.firstChild.style.transform='translate('+Math.cos(a)*7+'px,'+Math.sin(a)*9+'px)';
+  });
+});
+</script>
+<script src="desk.js"></script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8"><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>~ the cipher desk ~</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{background:#1a0900;color:#ffcc66;font-family:"Times New Roman",Times,serif;font-size:16px;margin:0;padding:10px}
+a:link{color:#66ccff}a:visited{color:#ff99ff}a:hover{color:#ffff00;background:#660000}
+h1{font-size:30px;color:#ff6600;margin:6px 0}
+h2{font-size:20px;color:#ffff00;margin:0 0 6px}
+.box{border:3px ridge #ff9900;padding:10px;margin:12px auto;max-width:760px;background:#2b1100}
+.ex{background:#000;color:#0f0;font-family:"Courier New",monospace;padding:6px 8px;border:2px inset #888;overflow-x:auto;white-space:pre}
+input[type=text]{background:#000;color:#0f0;font-family:"Courier New",monospace;font-size:16px;border:2px inset #888;padding:4px;width:96%;box-sizing:border-box;text-transform:uppercase}
+button{font:bold 14px Verdana,sans-serif;background:#ff9900;border:3px outset #ffcc00;padding:4px 10px;cursor:pointer;color:#300}
+.out{background:#000;color:#ffff00;font-family:"Courier New",monospace;font-size:20px;letter-spacing:.12em;padding:6px 8px;min-height:1.4em;border:2px inset #888;word-break:break-all}
+.s{font-size:12px;color:#cc9966}
+table.tr{border-collapse:collapse;font:11px "Courier New",monospace;margin:auto}
+table.tr td,table.tr th{width:18px;height:18px;text-align:center;padding:0;border:1px solid #442200;color:#ffcc66}
+table.tr th{background:#442200;color:#ffff00}
+table.tr td.hl{background:#ff6600;color:#000;font-weight:bold}
+table.tr tr.hl td{background:#331a00}
+.sc{overflow-x:auto}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>div{flex:1;min-width:210px}
+</style>
+</head>
+<body>
+<center>
+<h1>~*~ THE CIPHER DESK ~*~</h1>
+<font size="2"><a href="directory.html">&lt;&lt; back to the directory</a> &nbsp;|&nbsp; <a href="crossword.html">the crossword</a></font>
+</center>
+
+<div class="box">
+<h2>Read this first</h2>
+<p>Some crossword clues give you a <b>keyword</b> and say <i>cipher</i>. The clue also names a plain word (like a word that means &quot;begin&quot;). Your job: <b>think of that word, then ENCODE it with the keyword</b>. The scrambled result is what goes in the grid. This page teaches you how to turn the key. It does not hand you the answer.</p>
+<p>Two kinds of puzzle show up in this crossword:</p>
+<ul><li><b>Keyword cipher</b> (a Vigen&egrave;re cipher). The clue gives you a keyword. Use section 1.</li>
+<li><b>Anagram</b>. The clue says anagram. The right letters are in the grid, just scrambled. Use section 2.</li></ul>
+<p class="s">Cipher boxes in the grid sometimes hold extra letters or only part of the word. Read the clue for how many letters to decode. Crossing words help a lot.</p>
+</div>
+
+<div class="box">
+<h2>1. The keyword cipher (Vigen&egrave;re)</h2>
+<p><b>How it works.</b> Every letter has a number: A=0, B=1, C=2 ... Z=25. To <i>hide</i> a word you add the keyword's letters to it, one at a time, and the keyword repeats if the word is longer. To <i>decode</i> you do the opposite: <b>subtract</b> the keyword's letter from the cipher letter. If you go below A, wrap around from Z.</p>
+<p><b>Worked example</b> (not from the puzzle). Cipher <b>JER</b>, keyword <b>CAT</b>:</p>
+<div class="ex">J - C  =  9 - 2   = 7  = H
+E - A  =  4 - 0   = 4  = E
+R - T  = 17 - 19  = -2 -> 24 = Y
+
+JER with key CAT  ->  HEY</div>
+<p>Do it by hand with the grid below, or use the tool. For the crossword you go the other direction: <i>add</i> the keyword letter to your plain word, letter by letter (example: H + C = J). Find the keyword letter down the left side, go across to the cipher letter, and read the letter at the top of that column. That is the answer letter.</p>
+
+<p><b>Decoder / Encoder</b> (for a crossword cipher clue, type your plain word and the keyword, then hit ENCODE)</p>
+<div class="row">
+<div>cipher letters<br><input type="text" id="vc" maxlength="40" autocomplete="off" spellcheck="false" placeholder="cipher letters, or your plain word"></div>
+<div>keyword<br><input type="text" id="vk" maxlength="20" autocomplete="off" spellcheck="false" placeholder="type the keyword"></div>
+</div>
+<p><button type="button" id="venc">ENCODE (plain word to grid)</button> <button type="button" id="vgo">DECODE (grid to plain word)</button></p>
+<div class="out" id="vout"></div>
+<div class="s" id="vtrace"></div>
+
+<p><b>Lookup grid.</b> Pick a keyword letter and a cipher letter and it lights up the answer.</p>
+<div class="row">
+<div>keyword letter <input type="text" id="gk" maxlength="1" style="width:3em" autocomplete="off"></div>
+<div>cipher letter <input type="text" id="gc" maxlength="1" style="width:3em" autocomplete="off"></div>
+</div>
+<p class="s" id="gres"></p>
+<div class="sc"><table class="tr" id="tr"></table></div>
+</div>
+
+<div class="box">
+<h2>2. The anagram</h2>
+<p>An anagram is the same letters in a different order. The clue usually tells you what the real word is <i>about</i>. Tricks:</p>
+<ul><li>Write the letters in a circle, not a line. Your brain stops reading them as a word.</li>
+<li>Look for chunks like ING, TION, ER, ST, then build around them.</li>
+<li>Use the crossing letters from other words you already solved.</li></ul>
+<p><b>Letter checker.</b> Type the scrambled letters, then type your guess. It tells you if your guess uses exactly the same letters.</p>
+<div class="row">
+<div>scrambled letters<br><input type="text" id="as" maxlength="30" autocomplete="off" spellcheck="false"></div>
+<div>your guess<br><input type="text" id="ag" maxlength="30" autocomplete="off" spellcheck="false"></div>
+</div>
+<p><button type="button" id="ago">CHECK</button> <button type="button" id="ash">SHUFFLE THE LETTERS</button> <button type="button" id="aso">SORT A TO Z</button></p>
+<div class="out" id="aout"></div>
+<div class="s" id="atrace"></div>
+</div>
+
+<div class="box">
+<h2>3. Other old tricks (just in case)</h2>
+<p><b>Caesar shift.</b> Every letter is pushed the same number of places. Try all 26 and look for a real word.</p>
+<input type="text" id="cs" maxlength="30" autocomplete="off" spellcheck="false" placeholder="letters to shift">
+<div class="ex" id="cout" style="max-height:180px;overflow:auto"></div>
+<p><b>Atbash (reversed alphabet).</b> A becomes Z, B becomes Y, C becomes X and so on.</p>
+<input type="text" id="at" maxlength="30" autocomplete="off" spellcheck="false" placeholder="letters to flip">
+<div class="out" id="atout"></div>
+</div>
+
+<div class="box s">Still stuck? Write what you have in the directory notepad. Somebody on the guest list knows a person who knows the answer. <a href="directory.html">back to the directory</a></div>
+
+<script>
+(function () {
+  var $ = function (s) { return document.getElementById(s); };
+  function clean(s) { return (s || '').toUpperCase().replace(/[^A-Z]/g, ''); }
+  function code(n) { return String.fromCharCode(65 + ((n % 26) + 26) % 26); }
+  function vig(txt, key, sign) {
+    var o = '', t = [];
+    for (var i = 0; i < txt.length; i++) {
+      var k = key.charCodeAt(i % key.length) - 65, c = txt.charCodeAt(i) - 65;
+      o += code(c + sign * k); t.push(txt[i] + (sign < 0 ? '-' : '+') + key[i % key.length]);
+    }
+    return { o: o, t: t.join('   ') };
+  }
+  function run(sign) {
+    var t = clean($('vc').value), k = clean($('vk').value);
+    if (!t || !k) { $('vout').textContent = 'type both boxes'; $('vtrace').textContent = ''; return; }
+    var r = vig(t, k, sign); $('vout').textContent = r.o; $('vtrace').textContent = 'step by step: ' + r.t;
+  }
+  $('vgo').onclick = function () { run(-1); }; $('venc').onclick = function () { run(1); };
+  /* grid */
+  var tb = $('tr'), h = '<tr><th></th>', r, c;
+  for (c = 0; c < 26; c++) h += '<th>' + code(c) + '</th>'; h += '</tr>';
+  for (r = 0; r < 26; r++) { h += '<tr data-r="' + r + '"><th>' + code(r) + '</th>'; for (c = 0; c < 26; c++) h += '<td data-c="' + c + '">' + code(r + c) + '</td>'; h += '</tr>'; }
+  tb.innerHTML = h;
+  function grid() {
+    var k = clean($('gk').value), c2 = clean($('gc').value);
+    Array.prototype.forEach.call(tb.querySelectorAll('.hl'), function (e) { e.classList.remove('hl'); });
+    if (!k || !c2) { $('gres').textContent = ''; return; }
+    var kr = k.charCodeAt(0) - 65, cc = c2.charCodeAt(0) - 65, row = tb.querySelector('tr[data-r="' + kr + '"]');
+    row.classList.add('hl'); var cell = null;
+    Array.prototype.forEach.call(row.querySelectorAll('td'), function (td) { if (td.textContent === c2) cell = td; });
+    if (cell) { cell.classList.add('hl'); $('gres').textContent = 'row ' + k + ', find ' + c2 + ', column header is ' + code(+cell.dataset.c) + '. that is your answer letter.'; }
+  }
+  $('gk').oninput = $('gc').oninput = grid;
+  /* anagram */
+  function sortL(s) { return s.split('').sort().join(''); }
+  $('ago').onclick = function () {
+    var s = clean($('as').value), g = clean($('ag').value);
+    if (!s || !g) { $('aout').textContent = 'type both boxes'; $('atrace').textContent = ''; return; }
+    if (sortL(s) === sortL(g)) { $('aout').textContent = 'SAME LETTERS. that is a real anagram.'; $('atrace').textContent = ''; return; }
+    var pool = s.split(''), extra = [];
+    g.split('').forEach(function (ch) { var i = pool.indexOf(ch); if (i < 0) extra.push(ch); else pool.splice(i, 1); });
+    $('aout').textContent = 'not yet.'; $('atrace').textContent = (extra.length ? 'letters in your guess that are not in the pile: ' + extra.join(' ') + '.  ' : '') + (pool.length ? 'letters you have not used yet: ' + pool.join(' ') : '');
+  };
+  $('ash').onclick = function () { var a = clean($('as').value).split(''); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } $('as').value = a.join(''); };
+  $('aso').onclick = function () { $('as').value = sortL(clean($('as').value)); };
+  /* caesar + atbash */
+  $('cs').oninput = function () {
+    var t = clean($('cs').value), o = [];
+    if (t) for (var s = 1; s < 26; s++) { var x = ''; for (var i = 0; i < t.length; i++) x += code(t.charCodeAt(i) - 65 + s); o.push((s < 10 ? ' ' : '') + s + '  ' + x); }
+    $('cout').textContent = o.join('\n');
+  };
+  $('at').oninput = function () { var t = clean($('at').value), x = ''; for (var i = 0; i < t.length; i++) x += code(25 - (t.charCodeAt(i) - 65)); $('atout').textContent = x; };
+})();
+</script>
+<script src="desk.js"></script>
+</body>
+</html>

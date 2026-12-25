@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Informant leads</title>
+<meta name="claude:search" content="Informant leads page of a fictional bureau in a Thursday Fire Night scavenger hunt game. Three numbered dead drops link out to real friends' websites, each with a short cryptic instruction on what to look for, so players can gather keys for a final vault.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700&family=Libre+Baskerville:wght@400;700&family=Special+Elite&family=VT323&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="bureau.css">
+<style>
+.drops{display:grid;gap:18px;counter-reset:d}
+.drop{background:#fff;border:1px solid var(--rule);border-left:6px solid var(--navy);padding:18px 20px;display:grid;gap:8px;counter-increment:d}
+.drop h4{margin:0;font-family:var(--f-serif);font-size:22px;color:var(--navy)}
+.drop h4::before{content:"drop 0" counter(d) " // ";font-family:var(--f-ui);font-size:11px;letter-spacing:.14em;color:var(--red);text-transform:uppercase}
+.drop p{margin:0}
+.drop .url{font-family:var(--f-term);font-size:20px;color:var(--mute);word-break:break-all}
+.drop .btn{justify-self:start}
+.rules{background:#faf6e6;border:1px dashed var(--gold);padding:14px 18px;font-family:var(--f-type);font-size:15px;margin:0 0 24px}
+</style>
+</head>
+<body data-page="leads">
+
+<section class="hero">
+  <div class="wrap">
+    <span class="kicker">informant leads</span>
+    <h2>Three dead drops</h2>
+    <p>Informants left information on pages the bureau does not control. The pages are real and belong to other people. Open each one in a new tab, find the thing, and come back with it.</p>
+  </div>
+</section>
+
+<main class="wrap">
+  <p class="rules">Rules of engagement: take notes. Leave nothing changed. Do not tell Kyle. The vault has four locks. Three leads, one piece of evidence. Do the math.</p>
+
+  <div class="drops">
+    <article class="drop">
+      <h4>The Weekly Weirdo, About page</h4>
+      <p>The Weekly Weirdo is UNC's only registered satire publication.</p>
+      <p class="url">weeklyweirdo.pages.dev/About</p>
+      <a class="btn" href="https://weeklyweirdo.pages.dev/About" target="_blank" rel="noopener">Open drop 01</a>
+    </article>
+
+    <article class="drop">
+      <h4>Web page of Kyle Bublic</h4>
+      <p>This subject keeps a homepage in the old style. Find the list he says you must read. Third item. Do not click anything you cannot afford to read.</p>
+      <p class="url">kylebublicstudio.neocities.org</p>
+      <a class="btn" href="https://kylebublicstudio.neocities.org/" target="_blank" rel="noopener">Open drop 02</a>
+    </article>
+
+    <article class="drop">
+      <h4>Ben's seasonal page</h4>
+      <p>This subject posted something festive. It was never the point. Follow where it leads: first to a band, then to the band's holiday record. Read the title out loud. It is a greeting that got hungry.</p>
+      <p class="url">benchesser.com/christmas</p>
+      <a class="btn" href="https://benchesser.com/christmas/" target="_blank" rel="noopener">Open drop 03</a>
+      <a class="btn" href="https://soundcloud.com/band-called-sandwich" target="_blank" rel="noopener">Follow the band</a>
+    </article>
+  </div>
+
+  <div class="cta">
+    <p>Back from the drops? Take what you found to the vault.</p>
+    <a class="btn" href="bureau.html">Most wanted</a>
+    <a class="btn red" href="index.html?app=chat">Submit a tip</a>
+  </div>
+  <p class="whisper">nobody leaves the third drop the same.</p>
+</main>
+
+<script src="bureau.js"></script>
+<script src="desk.js"></script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>*** LUCKY EMBER CASINO ***</title>
+<meta name="claude:search" content="Lucky Ember Casino: a free, fictional-token casino page in a Thursday Fire Night scavenger hunt, styled like an early-2000s gambling site. It has a three-reel slot machine and classified case openings that can drop sandwich items, cosmetics, cipher lessons and optional puzzle hints.">
+<style>
+body{margin:0;background:#12001f;color:#ffe680;font-family:Verdana,Geneva,sans-serif;font-size:14px;background-image:repeating-linear-gradient(45deg,#1b0030 0 14px,#12001f 14px 28px)}
+a{color:#00ffff}a:visited{color:#ff66ff}
+.top{background:linear-gradient(#cc0033,#660011);border-bottom:4px double #ffd700;text-align:center;padding:10px}
+.top h1{margin:0;font:bold 32px Impact,"Arial Black",sans-serif;color:#ffd700;text-shadow:2px 2px #000,0 0 12px #ff0;letter-spacing:2px}
+.top small{color:#fff}
+.bk{max-width:760px;margin:14px auto;padding:0 10px}
+.card{border:4px ridge #ffd700;background:#240040;padding:12px;margin-bottom:16px}
+.card h2{margin:0 0 8px;color:#ff66cc;font:bold 20px Impact,sans-serif}
+.bank{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;background:#000;border:2px inset #888;padding:8px 12px;font:bold 16px "Courier New",monospace;color:#0f0;margin-bottom:14px}
+button{font:bold 15px Verdana;background:linear-gradient(#ffe680,#ff9900);border:3px outset #ffd700;padding:8px 18px;cursor:pointer;color:#400}
+button:disabled{filter:grayscale(1);cursor:default}
+.slots{display:flex;gap:8px;justify-content:center;margin:10px 0}
+.reel{width:96px;height:96px;background:#fff;border:4px inset #aaa;display:grid;place-content:center;font-size:56px;overflow:hidden}
+.reel.spin{animation:sp .12s linear infinite}@keyframes sp{50%{transform:translateY(-8px)}}
+.res{min-height:3em;text-align:center;font-weight:bold;color:#fff;margin:6px 0}
+.rb{position:relative;overflow:hidden;background:#000;border:3px inset #888;height:130px;margin:10px 0}
+.rb::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;background:#ffd700;z-index:3;box-shadow:0 0 8px #ffd700}
+.rl{position:absolute;left:0;top:8px;display:flex;gap:6px}
+.tile{flex:none;width:112px;height:112px;background:#2b0a4a;border-bottom:5px solid var(--c);color:#fff;display:grid;place-content:center;text-align:center;padding:6px;font-size:12px;line-height:1.2}
+.tile small{display:block;color:var(--c);font-weight:bold;text-transform:uppercase;font-size:9px;margin-bottom:4px}
+.r-common{--c:#aab}.r-uncommon{--c:#4c6}.r-rare{--c:#48f}.r-epic{--c:#b5f}.r-legendary{--c:#fc3}.r-classified{--c:#f33}
+.won{display:none;border:3px double var(--c,#fff);background:#000;padding:10px;margin:8px 0;color:#fff}.won.on{display:block}.won small{color:var(--c);text-transform:uppercase;font-weight:bold}
+.odds{font-size:12px;color:#ccc}.odds span{display:inline-block;margin-right:10px;border-left:4px solid var(--c);padding-left:4px}
+.bag .it{border-left:5px solid var(--c);background:#1a0030;margin:4px 0;padding:5px 8px;font-size:13px}.bag small{color:var(--c);text-transform:uppercase;margin-right:6px;font-size:10px}
+.blink{animation:b 1s steps(2,start) infinite}@keyframes b{to{visibility:hidden}}
+marquee{background:#000;color:#0f0;padding:3px}
+</style>
+</head>
+<body>
+<marquee>*** 100% FICTIONAL TOKENS *** NO REAL MONEY EVER *** WINNERS WIN HINTS *** LOSERS WIN WISDOM *** HOUSE ALWAYS WINS (THE HOUSE IS A BACKYARD) ***</marquee>
+<div class="top"><h1>*** LUCKY EMBER CASINO ***</h1><small>est. Thursday &middot; <span class="blink">NOW WITH CASES!</span> &middot; <a href="directory.html">&lt;&lt; leave the casino</a></small></div>
+<div class="bk">
+  <div class="bank"><span>TOKENS: <span id="tok">0</span></span><span>EARN MORE: <a href="#sandwich" id="sgLink">PROJECT SANDWICH (arcade)</a></span></div>
+
+  <div class="card" id="sgCard"><h2>PROJECT SANDWICH: HIGH ROLLER (earn tokens)</h2><p>Steer a snake made of sandwich slices. Bounce chip balls into the slot wall. Fry the mayo with lasers. It is hard. Clear a wave: +2 tokens. Beat all three: JACKPOT +4. <button type="button" id="sgPlay" style="font:bold 14px Impact,Verdana;background:linear-gradient(#ffe680,#ff9900);border:3px outset #ffd700;padding:6px 14px;cursor:pointer">INSERT COIN &gt;&gt;</button></p></div>
+
+  <div class="card"><h2>THE SLOT MACHINE (free)</h2><p>No tokens. Hard odds. A skull eats another skull sometimes. <a href="slots.html"><b>Walk up to SKULL FURNACE &gt;&gt;</b></a></p></div>
+
+  <div class="card"><h2>CLASSIFIED CASES (2 tokens)</h2>
+    <div class="rb"><div class="rl" id="reel"></div></div>
+    <div class="won" id="won"></div>
+    <center><button id="open" type="button">OPEN CASE</button></center>
+    <p class="odds"><span class="r-common">common 55%</span><span class="r-uncommon">uncommon 25%</span><span class="r-rare">rare 12%</span><span class="r-epic">epic 6%</span><span class="r-legendary">legendary 1.8%</span><span class="r-classified">classified 0.2%</span><br>Illustrative odds, total 100%. You get 6 free tokens on your first visit. Nothing here is needed to solve the case.</p>
+  </div>
+
+  <div class="card bag"><h2>YOUR WINNINGS</h2><div id="inv"><i>nothing yet. the house is pleased.</i></div><p><button id="clear" type="button">EMPTY BAG</button></p></div>
+  <p style="text-align:center;font-size:11px;color:#aaa">Lucky Ember Casino is a joke. Please gamble responsibly, which means with nothing, which is what this is.</p>
+</div>
+<script>
+(function () {
+var $ = function (s) { return document.querySelector(s); };
+var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+var POOL = {
+  common: ['Stale bread heel', 'One lettuce leaf', 'A tomato slice, slightly sad', 'Single pickle chip', 'Plain cheese slice', 'A suspicious crouton', 'Napkin (government issue)'],
+  uncommon: ['COSMETIC: Golden pickle', 'COSMETIC: Diamond-encrusted slice of cheese', 'COSMETIC: Suspicious mayonnaise', 'COSMETIC: Government-approved tomato', 'COSMETIC: The forbidden olive', 'TOPPING: Hot honey', 'TOPPING: Crispy onions'],
+  rare: ['CIPHER: Atbash. The alphabet runs backwards: A becomes Z, B becomes Y. YFIM is the whole lesson.', 'CIPHER: Caesar. Intercepted: WKH ILUH UHPHPEHUV HYHUBRQH. Shift each letter back three.', 'CIPHER: Old phone keypads hid letters behind numbers. 2 is ABC, 3 is DEF, 4 is GHI, 5 is JKL, 6 is MNO, 7 is PQRS, 8 is TUV, 9 is WXYZ.', 'CIPHER: An acrostic hides a word in the first letters of lines. Read down, not across.'],
+  epic: ['HINT (when): the number is a count, not a date. The informant is counting hours in a caption.', 'HINT (where): Ben\'s seasonal page leads to a band. The band made a holiday record. Its title is the key. Two words.', 'HINT (what): the evidence locker note is backwards. Atbash it. The answer is something you do to a fire.', 'HINT (theme): third item on Kyle\'s required reading. One word. Delicious.', 'HINT (final drawer): the master phrase is hiding in a list you walked past on your way in.'],
+  legendary: ['KEY (when): AUSPICIOUS', 'KEY (where): FIRENIGHT', 'KEY (what): BURN', 'KEY (theme): SANDWICH'],
+  classified: ['CLASSIFIED: Attendance records are incomplete. The fire remembers everyone.', 'CLASSIFIED: The bread is provided. Everything else is not.', 'CLASSIFIED: The founding memo of the bureau is one sentence long and contains the word Thursday twice.']
+};
+var ODDS = [['common', 55], ['uncommon', 25], ['rare', 12], ['epic', 6], ['legendary', 1.8], ['classified', 0.2]];
+function roll() { var r = Math.random() * 100, a = 0; for (var i = 0; i < ODDS.length; i++) { a += ODDS[i][1]; if (r < a) return ODDS[i][0]; } return 'common'; }
+function rnd(a) { return a[Math.floor(Math.random() * a.length)]; }
+function mk(r) { return { r: r, t: rnd(POOL[r]) }; }
+function tokens() { try { return +localStorage.getItem('fn_tokens') || 0; } catch (e) { return 0; } }
+function setTok(n) { try { localStorage.setItem('fn_tokens', String(n)); } catch (e) {} $('#tok').textContent = n; }
+try { if (!localStorage.getItem('fn_market')) { localStorage.setItem('fn_market', '1'); localStorage.setItem('fn_tokens', String(tokens() + 6)); } } catch (e) {}
+$('#tok').textContent = tokens();
+var bag = []; try { bag = JSON.parse(localStorage.getItem('fn_bag') || '[]'); } catch (e) {}
+function drawBag() { var b = $('#inv'); b.innerHTML = ''; if (!bag.length) { b.innerHTML = '<i>nothing yet. the house is pleased.</i>'; return; } bag.slice().reverse().forEach(function (it) { var d = document.createElement('div'); d.className = 'it r-' + it.r; d.innerHTML = '<small>' + it.r + '</small>'; d.appendChild(document.createTextNode(it.t)); b.appendChild(d); }); }
+function give(it) { bag.push(it); try { localStorage.setItem('fn_bag', JSON.stringify(bag)); } catch (e) {} drawBag(); }
+drawBag();
+$('#clear').addEventListener('click', function () { bag = []; try { localStorage.removeItem('fn_bag'); } catch (e) {} drawBag(); });
+
+/* ---- cases ---- */
+function short(t) { return t.length > 40 ? t.slice(0, 38).replace(/\s+\S*$/, '') + '...' : t; }
+function tile(it) { var d = document.createElement('div'); d.className = 'tile r-' + it.r; d.innerHTML = '<small>' + it.r + '</small>'; d.appendChild(document.createTextNode(short(it.t))); return d; }
+function idle() { var r = $('#reel'); r.style.transition = 'none'; r.style.transform = 'none'; r.innerHTML = ''; for (var i = 0; i < 12; i++) r.appendChild(tile(mk(roll()))); }
+idle();
+var cbusy = false, WIN = 38;
+$('#open').addEventListener('click', function () {
+  if (cbusy) return; var t = tokens(), w = $('#won');
+  if (t < 2) { w.className = 'won on'; w.style.setProperty('--c', '#f33'); w.innerHTML = '<small>declined</small><div>not enough tokens. play <a href="#sandwich" onclick="SandwichGame.open();return false">Project Sandwich</a>.</div>'; return; }
+  cbusy = true; setTok(t - 2); w.className = 'won';
+  var res = mk(roll()), reel = $('#reel'); reel.innerHTML = '';
+  for (var i = 0; i < 46; i++) reel.appendChild(i === WIN ? tile(res) : tile(mk(roll())));
+  var rb = $('.rb').getBoundingClientRect(), tg = reel.children[WIN].offsetLeft + 56 - rb.width / 2 + (Math.random() * 60 - 30);
+  reel.style.transition = 'none'; reel.style.transform = 'none'; void reel.offsetWidth;
+  var dur = calm ? 0.2 : 5; reel.style.transition = 'transform ' + dur + 's cubic-bezier(.08,.6,.12,1)'; reel.style.transform = 'translateX(' + (-tg) + 'px)';
+  setTimeout(function () { give(res); w.className = 'won on r-' + res.r; w.innerHTML = '<small>' + res.r + '</small>'; var d = document.createElement('div'); d.textContent = res.t; w.appendChild(d); cbusy = false; }, dur * 1000 + 200);
+});
+})();
+</script>
+<script src="sandwichgame.js"></script>
+<script>
+(function(){function op(e){if(e)e.preventDefault();SandwichGame.open();}
+document.getElementById('sgPlay').addEventListener('click',op);document.getElementById('sgLink').addEventListener('click',op);
+window.addEventListener('fn-tokens',function(){var t=document.getElementById('tok');if(t)try{t.textContent=+localStorage.getItem('fn_tokens')||0;}catch(e){}});
+if(location.hash==='#sandwich')setTimeout(op,200);})();
+</script>
+<script src="desk.js"></script>
+</body>
+</html>

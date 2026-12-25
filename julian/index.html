@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><link rel="icon" href="../favicon.ico" sizes="any"><link rel="icon" type="image/png" href="../favicon.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Art by Julian - Online Auctions</title>
+<meta name="claude:search" content="A joke online auction site built like a late-1990s auction website. It lists handmade pottery, prints and photographs with starting bids, countdown timers, a seller profile and a category sidebar. Clicking anywhere pops up a vintage newspaper-style advertisement, and a button plays a random sound. Also known as an old-school eBay-style art auction.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="hdr"></div>
+
+<div class="wrap">
+  <div class="layout">
+    <div id="side"></div>
+
+    <main>
+      <div class="mq" aria-hidden="true"><span>*** WELCOME TO ART BY JULIAN *** ALL ITEMS HANDMADE OR AT LEAST HAND-TAKEN *** BIDS ARE PLACED OVER INSTAGRAM *** ITEMS CLOSE THURSDAY NIGHT *** NO REFUNDS ON ART *** PLEASE ENJOY THE ADVERTISEMENTS ***</span></div>
+
+      <div class="notice"><b>Welcome!</b> Everything here is for sale to the highest bidder. Click on anything you like. Click on anything you don&rsquo;t. Something will happen.</div>
+
+      <div id="featured">
+        <h2 class="bar">Featured Items</h2>
+        <div class="gal" id="gal"></div>
+      </div>
+
+      <h2 class="bar" id="listTitle">All Items</h2>
+      <form class="search" id="searchForm" onsubmit="return false">
+        <label for="q"><b>Search titles:</b></label>
+        <input type="text" id="q" autocomplete="off" placeholder="pot, mug, guitar...">
+        <button class="btn go" type="submit">Search</button>
+        <button class="btn" type="button" id="clearQ">Clear</button>
+      </form>
+
+      <table class="list" id="listTable">
+        <thead>
+          <tr><th colspan="2">Item</th><th>Starting Bid</th><th class="hide-s">Bids</th><th>Time Left</th></tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="none" id="none" style="display:none">No items matched. Try &ldquo;pot.&rdquo;</div>
+    </main>
+  </div>
+</div>
+
+<div id="ftr"></div>
+
+<script src="lots.js"></script>
+<script src="site.js"></script>
+<script>
+(function () {
+  var LOTS = window.LOTS, CATS = window.CATS, S = window.Site;
+  var cat = 'all';
+
+  function route() {
+    var h = (location.hash || '').replace('#', '');
+    cat = 'all';
+    if (h.indexOf('cat-') === 0 && CATS[h.slice(4)]) cat = h.slice(4);
+    S.sidebar(cat);
+    document.getElementById('listTitle').textContent = cat === 'all' ? 'All Items' : CATS[cat];
+    draw();
+  }
+
+  function drawFeatured() {
+    var g = document.getElementById('gal');
+    g.innerHTML = LOTS.slice(0, 4).map(function (l) {
+      return '<a class="gi" href="item.html#lot-' + l.id + '" style="text-decoration:none;color:#000">' +
+        '<img src="' + l.thumb + '" alt="' + S.esc(l.title) + '">' +
+        '<span class="t">' + S.esc(l.title.split(' - ')[0]) + '</span>' +
+        '<span class="p">' + S.money(l.start) + '</span></a>';
+    }).join('');
+  }
+
+  function draw() {
+    var q = document.getElementById('q').value.trim().toLowerCase();
+    var shown = LOTS.filter(function (l) {
+      if (cat !== 'all' && l.cat !== cat) return false;
+      if (q && (l.title + ' ' + l.short + ' ' + CATS[l.cat]).toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    });
+    document.getElementById('rows').innerHTML = shown.map(function (l, i) {
+      var isNew = l.id > LOTS.length - 4;
+      return '<tr data-id="' + l.id + '">' +
+        '<td class="pic"><a href="item.html#lot-' + l.id + '"><img src="' + l.thumb + '" alt=""></a></td>' +
+        '<td>' + (isNew ? '<span class="flag">NEW!</span>' : '') + '<span class="flag cam">PIC</span>' +
+          '<a class="item-t" href="item.html#lot-' + l.id + '">' + S.esc(l.title) + '</a>' +
+          '<div class="item-s">' + S.esc(l.short) + '</div></td>' +
+        '<td class="p">' + S.money(l.start) + '</td>' +
+        '<td class="num hide-s">0</td>' +
+        '<td class="num left" data-end="' + S.endOf(l).getTime() + '"></td></tr>';
+    }).join('');
+    document.getElementById('none').style.display = shown.length ? 'none' : 'block';
+    document.getElementById('listTable').style.display = shown.length ? '' : 'none';
+    tick();
+  }
+
+  function tick() {
+    var now = Date.now();
+    Array.prototype.forEach.call(document.querySelectorAll('td.left'), function (td) {
+      td.textContent = S.left(Number(td.getAttribute('data-end')) - now, false);
+    });
+  }
+
+  S.header();
+  S.footer();
+  drawFeatured();
+  document.getElementById('q').addEventListener('input', draw);
+  document.getElementById('clearQ').addEventListener('click', function () { document.getElementById('q').value = ''; draw(); });
+  window.addEventListener('hashchange', route);
+  route();
+  setInterval(tick, 30000);
+})();
+</script>
+<script src="../desk.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

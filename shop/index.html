@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><link rel="icon" href="../favicon.ico" sizes="any"><link rel="icon" type="image/png" href="../favicon.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pekatos Apparel Co.</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f6f1;color:#1c2340;font:13px/1.5 Verdana,Geneva,sans-serif}
+a{color:#1c2340}
+#top{background:#1c2340;color:#f7f6f1;text-align:center;font-size:10px;letter-spacing:.2em;padding:5px 8px;text-transform:uppercase}
+header{text-align:center;padding:18px 8px 8px;background:#fff}
+header a{text-decoration:none}
+header .logo{display:block;font:400 clamp(30px,8vw,52px)/1 Georgia,"Times New Roman",serif;letter-spacing:.28em;padding-left:.28em}
+header .sub{display:block;font-size:10px;letter-spacing:.45em;color:#8a2432;margin-top:6px}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 22px;background:#fff;border-top:1px solid #1c2340;border-bottom:3px double #1c2340;padding:7px 8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+nav a{text-decoration:none}
+nav a:hover,nav a.on{color:#8a2432;text-decoration:underline}
+main{max-width:940px;margin:0 auto;padding:14px 10px 30px}
+.promo{display:flex;align-items:center;gap:14px;background:#efe6c8;border:1px solid #1c2340;padding:8px 14px;margin-bottom:16px;text-decoration:none}
+.promo img{width:92px;height:92px;flex:none}
+.promo b{display:block;font:italic 700 20px/1.2 Georgia,serif;color:#8a2432}
+h1{font:400 20px Georgia,serif;letter-spacing:.2em;text-transform:uppercase;border-bottom:1px solid #1c2340;padding-bottom:6px;margin:6px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.card{display:block;text-decoration:none;background:#fff;border:1px solid #c9c6b8;text-align:center;padding:6px 6px 10px;position:relative}
+.card:hover{border-color:#8a2432}
+.card img{display:block;width:100%;height:auto;aspect-ratio:1;background:#eeede8}
+.card span{display:block;margin-top:6px;font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+.card b{color:#8a2432}
+.card s{color:#888;margin-right:6px}
+.flag{position:absolute;top:10px;left:-4px;background:#8a2432;color:#fff;font:700 9px Verdana;letter-spacing:.1em;padding:3px 8px;transform:rotate(-6deg)}
+.item{display:flex;gap:22px;flex-wrap:wrap;align-items:flex-start}
+.view{flex:1 1 320px;max-width:480px}
+.stage{position:relative;background:#eeede8;border:1px solid #c9c6b8;aspect-ratio:1;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:pan-y}
+.stage img{max-width:100%;max-height:100%;display:block}
+.stage .none{text-align:center;padding:30px;color:#777;border:2px dashed #999;margin:40px;font:14px "Courier New",monospace}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:44px;border:1px solid #1c2340;background:rgba(255,255,255,.9);font:700 18px Georgia;cursor:pointer;color:#1c2340}
+.arrow.l{left:6px}.arrow.r{right:6px}
+.cap{display:flex;justify-content:space-between;font-size:10px;text-transform:uppercase;letter-spacing:.1em;padding:5px 2px;color:#666}
+.thumbs{display:flex;gap:6px}
+.thumbs button{width:58px;height:58px;padding:0;border:1px solid #c9c6b8;background:#eeede8;cursor:pointer;overflow:hidden;font:9px Verdana;color:#777}
+.thumbs button.on{border:2px solid #8a2432}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.info{flex:1 1 280px}
+.info h2{font:400 24px/1.2 Georgia,serif;margin:0 0 4px}
+.sku{font-size:10px;color:#777;letter-spacing:.1em}
+.price{font-size:20px;color:#8a2432;margin:8px 0;font-weight:700}
+.price s{font-size:13px;color:#888;font-weight:400;margin-right:8px}
+.info p{margin:8px 0}
+.clue{font-weight:700}
+.clue span{background:#ffe600;padding:1px 4px}
+select{font:12px Verdana;padding:3px}
+.btn{font:700 12px Verdana;letter-spacing:.15em;text-transform:uppercase;background:#1c2340;color:#fff;border:2px solid;border-color:#5a648c #000 #000 #5a648c;padding:9px 18px;cursor:pointer;margin-top:10px}
+.btn:hover{background:#8a2432}
+.said{min-height:18px;color:#8a2432;font-weight:700;margin-top:6px}
+details{margin-top:14px;border-top:1px solid #c9c6b8;padding-top:8px}
+summary{cursor:pointer;text-transform:uppercase;font-size:11px;letter-spacing:.12em}
+details ul{list-style:none;margin:8px 0 0;padding:0;font-size:12px}
+table{width:100%;border-collapse:collapse;background:#fff}
+td,th{border:1px solid #c9c6b8;padding:6px 8px;text-align:left}
+td img{width:56px;height:56px;display:block}
+.link{background:none;border:0;text-decoration:underline;cursor:pointer;font:11px Verdana;color:#8a2432;padding:0}
+footer{text-align:center;font-size:10px;color:#777;border-top:1px solid #c9c6b8;padding:14px 8px 24px;letter-spacing:.08em}
+</style></head><body>
+<div id="top">Free shipping to 601 Bynum on all orders over one sandwich topping</div>
+<header><a href="#home"><span class="logo">PEKATOS</span><span class="sub">APPAREL CO. &middot; EST. 1999</span></a></header>
+<nav><a href="#home">All Items</a><a href="#cat-tees">Tees &amp; Shirts</a><a href="#cat-warm">Warm Things</a><a href="#cat-found">Found Items</a><a href="#bag">Shopping Bag (<span id="bagn">0</span>)</a><a href="../julian/index.html">Art by Julian</a></nav>
+<main id="main"></main>
+<footer>&copy; 1999&ndash;2004 Pekatos Apparel Co. All garments previously enjoyed by one man.<br>Not approved by <a href="../julian/index.html">Julian</a>.</footer>
+<script src="../desk.js"></script>
+<script>
+(function(){
+var ITEMS=[
+{id:'tour',name:'World Tour Tee',cat:'tees',price:'18.00',desc:'Eight guys in pink, standing in a row, on a very green shirt. Bookstore tested. Pairs well with a Little Golden Book.',refs:[['ref_tour','Reference photo']],care:['Machine wash cold.','Tumble dry low.','Do not ask which one is your favorite.']},
+{id:'kiwi',name:'Kiwi Resort Shirt',cat:'tees',price:'22.00',desc:'Several hundred kiwi slices and a collar. Field tested at the Acropolis. The ancient Greeks had no comment.',refs:[['ref_kiwi','Reference photo']],care:['Gentle cycle.','Wash with other fruit.','Peel before eating.']},
+{id:'people',name:'We The People Quill Tee',cat:'tees',price:'14.99',desc:'Salmon pink with one enormous feather. For the founding father who finds himself on a canal.',refs:[['ref_people','Reference photo']],care:['Wash cold.','Line dry.','Ratify before wearing.']},
+{id:'crewneck',name:'Forest Portrait Crewneck',cat:'warm',price:'28.00',desc:'A man in a forest, printed very large, on a very white sweatshirt. Debuted at a party. Survived, somehow.',refs:[['ref_crewneck','Reference photo']],care:['Hand wash if you love it.','Machine wash if you don\u2019t.','No red punch.','Turn inside out.','Dry flat.','Expect stains anyway.']},
+{id:'tiedye',name:'Dip-Dye Stripe Tee',cat:'tees',price:'12.00',desc:'Green, white, green, white. Looks best beside a cotton candy bigger than your head.',refs:[['ref_tiedye','Reference photo']],care:['Wash with like colors.','There are no like colors.','Good luck.']},
+{id:'cozumel',name:'Cozumel Sunset Tee',cat:'tees',price:'9.99',desc:'Palm trees, stripes, one (1) vacation. Has since been worn to a swing and a museum of human bodies.',refs:[['ref_cozumel','Reference photo'],['ref_cozumel2','Second sighting']],care:['Do not bleach.','Wash in cold water.','Air out after museums.','Remove fanny pack first.','Keep away from open flame.','Only tumble dry on low.','Store folded, never on the ground.','Reshape while damp.','Once dry, wear immediately.']},
+{id:'bomber',name:'Skull Patch Bomber',cat:'warm',price:'35.00',desc:'Not a shirt. We are selling it anyway. Has been to an art museum and stood very seriously in it.',refs:[['ref_bomber','Reference photo']],care:['Spot clean only.','Snap all snaps.','Hang, don\u2019t fold.','Polish skull gently.','Not fireproof.','Looks best unsmiling.']},
+{id:'blood',name:'Blood Donor Tee',cat:'tees',price:'2.50',desc:'Straight off the thrift rack. Blood not included. Donation not verified.',refs:[['ref_blood','Spotted in the wild']],care:['Wash warm.','Stay hydrated.','Have a cookie.']},
+{id:'anger',name:'Anger Management Tee',cat:'tees',price:'11.00',desc:'Movie promo merch, vintage 2003. Wear it while Julian shares his thoughts on your shirts.',refs:[['ref_anger','Original listing photo']],care:['Wash calmly.','Breathe.','Tumble dry.']},
+{id:'krampus',name:'Team Krampus Tee',cat:'tees',price:'13.00',desc:'Red. Festive, if your idea of festive has horns and chains. Choose your side.',refs:[['ref_krampus','Artwork on file']],care:['Wash before December 5th.','Do not provoke.','Behave.']},
+{id:'math',name:'Order of Operations Tee',cat:'tees',price:'10.00',desc:'Every symbol, no numbers. It does not solve anything.',clue:'A word for \u201cBegin\u201d is start.',refs:[['','No photo on file']],care:['Machine wash cold.','Carry the one.','Tumble dry low.']},
+{id:'hoodie',name:'Chromakopia Hoodie (Found Item)',cat:'warm',found:true,price:'4.00',was:'75.00',desc:'Full disclosure: we found it on the ground. Our ground. Right after Nick left our house. Priced low on account of the ground, and to move it before he comes back over.',refs:[['hoodie_floor','Where we found it']],care:['Do not tell Nick.','If he asks, it was always ours.','Brush off the ground.','Hide when he visits.']}
+];
+var bag=[], main=document.getElementById('main');
+function by(id){return ITEMS.filter(function(i){return i.id===id;})[0];}
+function price(i){return (i.was?'<s>$'+i.was+'</s>':'')+'$'+i.price;}
+function card(i){return '<a class="card" href="#item-'+i.id+'">'+(i.found?'<em class="flag">FOUND ON THE GROUND</em>':'')+'<img src="img/'+i.id+'.jpg" alt="'+i.name+'" loading="lazy"><span>'+i.name+'</span><span><b>'+price(i)+'</b></span></a>';}
+function list(title,items,promo){
+  main.innerHTML=(promo?'<a class="promo" href="#item-hoodie"><img src="img/hoodie.jpg" alt=""><span><b>Deal of the Week!</b>One green hoodie, $4.00. We found it on the ground. Hurry, before its owner remembers where he left it.</span></a>':'')+'<h1>'+title+'</h1><div class="grid">'+items.map(card).join('')+'</div>';
+}
+var cur, at=0;
+function slides(i){return [['img',i.id+'.jpg','The item']].concat(i.refs.map(function(r){return r[0]?['img',r[0]+'.jpg',r[1]]:['none','',r[1]];}));}
+function show(n){
+  var s=slides(cur); at=(n+s.length)%s.length; var x=s[at];
+  document.getElementById('pic').innerHTML=x[0]==='img'?'<img src="img/'+x[1]+'" alt="'+cur.name+' - '+x[2]+'">':'<div class="none">NO PHOTOGRAPHIC EVIDENCE<br><br>Witnesses insist it is real.</div>';
+  document.getElementById('cap').textContent=x[2];
+  document.getElementById('num').textContent=(at+1)+' of '+s.length;
+  document.querySelectorAll('.thumbs button').forEach(function(b,k){b.classList.toggle('on',k===at);});
+}
+function item(i){
+  cur=i;
+  var s=slides(i);
+  main.innerHTML='<p><a href="#home">&laquo; Back to all items</a></p><div class="item"><div class="view"><div class="stage" id="stage"><div id="pic" style="display:contents"></div><button class="arrow l" id="prev" type="button" aria-label="Previous picture">&lsaquo;</button><button class="arrow r" id="next" type="button" aria-label="Next picture">&rsaquo;</button></div><div class="cap"><span id="cap"></span><span id="num"></span></div><div class="thumbs">'+s.map(function(x,k){return '<button type="button" data-k="'+k+'" aria-label="'+x[2]+'">'+(x[0]==='img'?'<img src="img/'+x[1]+'" alt="">':'no<br>photo')+'</button>';}).join('')+'</div></div>'+
+  '<div class="info"><h2>'+i.name+'</h2><div class="sku">ITEM #NP-'+(1000+ITEMS.indexOf(i)*7)+'</div><div class="price">'+price(i)+'</div><p>'+i.desc+'</p>'+(i.clue?'<p class="clue"><span>'+i.clue+'</span></p>':'')+
+  '<p><label for="size">Size: </label><select id="size"><option>Nick</option><option>S</option><option>M</option><option>L</option><option>XL</option></select></p><button class="btn" id="add" type="button">Add to Bag</button><div class="said" id="said" aria-live="polite"></div>'+
+  '<details><summary>Care instructions</summary><ul>'+i.care.map(function(c){return '<li>'+c+'</li>';}).join('')+'</ul></details></div></div>';
+  document.getElementById('prev').onclick=function(){show(at-1);};
+  document.getElementById('next').onclick=function(){show(at+1);};
+  document.querySelectorAll('.thumbs button').forEach(function(b){b.onclick=function(){show(Number(b.getAttribute('data-k')));};});
+  var x0=null, st=document.getElementById('stage');
+  st.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
+  st.addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>40)show(at+(d<0?1:-1));});
+  document.getElementById('add').onclick=function(){
+    bag.push({id:i.id,size:document.getElementById('size').value});count();
+    document.getElementById('said').textContent=i.found?'Added. Please do not tell Nick.':'Added to your bag.';
+  };
+  show(0);
+}
+function count(){document.getElementById('bagn').textContent=bag.length;}
+function bagView(){
+  if(!bag.length){main.innerHTML='<h1>Shopping Bag</h1><p>Your bag is empty. Nick\u2019s closet is not. <a href="#home">Keep shopping &raquo;</a></p>';return;}
+  var total=bag.reduce(function(t,b){return t+Number(by(b.id).price);},0);
+  main.innerHTML='<h1>Shopping Bag</h1><table><tr><th></th><th>Item</th><th>Size</th><th>Price</th></tr>'+bag.map(function(b,k){var i=by(b.id);return '<tr><td><img src="img/'+i.id+'.jpg" alt=""></td><td>'+i.name+'<br><button class="link" type="button" data-k="'+k+'">remove</button></td><td>'+b.size+'</td><td>$'+i.price+'</td></tr>';}).join('')+'<tr><th colspan="3">Total</th><th>$'+total.toFixed(2)+'</th></tr></table><button class="btn" id="co" type="button">Check Out</button><div class="said" id="said" aria-live="polite"></div>';
+  main.querySelectorAll('.link').forEach(function(b){b.onclick=function(){bag.splice(Number(b.getAttribute('data-k')),1);count();bagView();};});
+  document.getElementById('co').onclick=function(){document.getElementById('said').textContent='Checkout is closed. Nick is still wearing most of these.';};
+}
+function route(){
+  var h=location.hash.slice(1);
+  document.querySelectorAll('nav a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+(h||'home'));});
+  if(h.indexOf('item-')===0&&by(h.slice(5)))item(by(h.slice(5)));
+  else{cur=null;
+    if(h==='bag')bagView();
+    else if(h==='cat-tees')list('Tees & Shirts',ITEMS.filter(function(i){return i.cat==='tees';}));
+    else if(h==='cat-warm')list('Warm Things',ITEMS.filter(function(i){return i.cat==='warm';}));
+    else if(h==='cat-found')list('Found Items',ITEMS.filter(function(i){return i.found;}));
+    else list('The Whole Collection',ITEMS,true);
+  }
+  window.scrollTo(0,0);
+}
+document.addEventListener('keydown',function(e){if(!cur||e.target.tagName==='SELECT')return;if(e.key==='ArrowLeft')show(at-1);if(e.key==='ArrowRight')show(at+1);});
+window.addEventListener('hashchange',route);
+route();
+})();
+</script></body></html>

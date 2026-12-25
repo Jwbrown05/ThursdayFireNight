@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><link rel="icon" href="../favicon.ico" sizes="any"><link rel="icon" type="image/png" href="../favicon.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About the Seller - Art by Julian</title>
+<meta name="claude:search" content="Seller profile page of a joke late-1990s style online art auction site. Shows the seller's photo in front of a Thursday Fire Night wall, a short bio, a link to his Instagram and a list of everything he has for sale. Also known as an old-school auction seller info page.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="hdr"></div>
+
+<div class="wrap">
+  <div class="layout">
+    <div id="side"></div>
+    <main>
+      <h1 class="page">Seller Information: julian</h1>
+      <div class="sellerpage">
+        <div>
+          <img class="big" src="img/seller.jpg" alt="Julian standing in front of a wall that spells Thursday Fire Night, next to a Bowie poster">
+          <div class="small center">julian, at Thursday Fire Night</div>
+        </div>
+        <div>
+          <table class="info">
+            <tr><th>User ID</th><td>julian</td></tr>
+            <tr><th>Items for sale</th><td id="cnt"></td></tr>
+            <tr><th>Specialty</th><td>Wheel-thrown pottery, prints, photographs</td></tr>
+            <tr><th>How to bid</th><td>Over Instagram. Use the Place Bid button on any item and it will write the message for you.</td></tr>
+            <tr><th>Contact</th><td><a id="ig" target="_blank" rel="noopener" href="#">Seller&rsquo;s Instagram</a></td></tr>
+          </table>
+          <div class="desc" style="margin-top:0">
+            <h3>About This Seller</h3>
+            <div class="body">
+              <p>Julian makes pottery on the wheel, and a few other things besides. This is where it all goes up for auction.</p>
+              <p><a href="index.html#all">See all of his items &raquo;</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div id="ftr"></div>
+
+<script src="lots.js"></script>
+<script src="site.js"></script>
+<script>
+(function () {
+  var S = window.Site;
+  S.header(); S.sidebar('');
+  S.footer();
+  document.getElementById('cnt').textContent = window.LOTS.length;
+  document.getElementById('ig').href = window.IG;
+})();
+</script>
+<script src="../desk.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

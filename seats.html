@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fire Ticket Office</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#dfe6f0;font:14px/1.4 Arial,Helvetica,sans-serif;color:#111}
+#hd{background:linear-gradient(#0a3d91,#06235a);color:#fff;padding:10px 16px;border-bottom:4px solid #e0561b;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#hd b{font:900 26px/1 Georgia,serif;font-style:italic;letter-spacing:-1px}
+#hd b i{color:#ffd23f}
+#hd span{font-size:12px;opacity:.85}
+#wrap{max-width:980px;margin:12px auto;padding:0 10px}
+.bar{background:#ffd23f;border:2px solid #000;padding:5px 10px;font-weight:700;font-size:12px;margin-bottom:10px}
+.pan{background:#fff;border:2px solid #06235a;margin-bottom:12px}
+.pan h2{margin:0;background:#06235a;color:#fff;font-size:14px;padding:5px 10px;text-transform:uppercase;letter-spacing:.05em}
+.pan .in{padding:10px 12px}
+#ev{display:flex;gap:16px;flex-wrap:wrap}
+#ev div{flex:1;min-width:150px}
+#ev small{display:block;color:#666;text-transform:uppercase;font-size:10px;letter-spacing:.08em}
+#ev strong{font-size:16px}
+#main{display:flex;gap:12px;flex-wrap:wrap}
+#mapp{flex:2;min-width:300px}
+#side{flex:1;min-width:260px}
+svg{display:block;width:100%;height:auto;background:#1a0f08}
+.seat{cursor:pointer}
+.seat rect{fill:#2fbf4a;stroke:#fff;stroke-width:2}
+.seat text{font:700 13px Arial;fill:#000;pointer-events:none}
+.seat.taken rect{fill:#c9003a}.seat.taken text{fill:#fff;font-size:9px}
+.seat.mine rect{fill:#ffd23f;stroke:#000;stroke-width:3}
+.seat.mine text{fill:#000}
+.seat.sel rect{fill:#1084d0;stroke:#ffd23f;stroke-width:3}.seat.sel text{fill:#fff}
+.seat:hover rect{stroke:#ffd23f}
+.leg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;margin-top:6px}
+.leg i{display:inline-block;width:12px;height:12px;border:1px solid #000;vertical-align:-2px;margin-right:4px}
+label{display:block;font-weight:700;font-size:12px;margin:8px 0 3px}
+input[type=text]{width:100%;padding:6px;border:2px inset #999;font:inherit}
+.row{display:flex;justify-content:space-between;border-bottom:1px dotted #999;padding:3px 0;font-size:13px}
+.row.t{font-weight:700;border-bottom:2px solid #000}
+.btn{display:inline-block;margin-top:10px;padding:8px 14px;font:700 13px Arial;color:#fff;background:linear-gradient(#2a7de1,#0a3d91);border:2px solid #000;cursor:pointer;text-transform:uppercase}
+.btn:disabled{background:#999;cursor:not-allowed}
+.btn.red{background:linear-gradient(#ff4d6d,#c9003a)}
+.btn.gry{background:linear-gradient(#eee,#bbb);color:#000}
+#msg{color:#c9003a;font-weight:700;font-size:12px;min-height:16px;margin-top:6px}
+#tick{display:none;border:3px dashed #000;background:#fffbe0;padding:10px;margin-top:8px}
+#tick h3{margin:0 0 4px;font:900 18px Georgia,serif}
+#tick .no{font:700 11px monospace;letter-spacing:.1em}
+#crowd{columns:2;font-size:13px;margin:0;padding-left:20px}
+#crowd li{break-inside:avoid}
+.fine{font-size:11px;color:#555}
+</style></head><body>
+<div id="hd"><b>fire<i>master</i></b><span>FIRE TICKET OFFICE &middot; Official ticket seller of Thursday Fire Night<br>Secure checkout &middot; Est. last Thursday</span></div>
+<div id="wrap">
+<div class="bar" id="proto">PREVIEW VERSION: seats are saved on THIS device only for now. <a href="#" id="samp">[load sample guests]</a> <a href="#" id="clr">[clear all]</a></div>
+<div class="bar" id="unsolved" style="display:none;background:#ffb3b3">You have not unlocked the flyer on this device. You are in preview mode.</div>
+<div class="pan"><h2>Event</h2><div class="in" id="ev">
+<div><small>Event</small><strong>Thursday Fire Night</strong></div>
+<div><small>Date</small><strong>Thursday, 8:00 PM</strong></div>
+<div><small>Venue</small><strong>601 Bynum</strong></div>
+<div><small>Theme</small><strong>Sandwiches</strong></div>
+<div><small>Seating</small><strong>20 around the fire</strong></div></div></div>
+<div id="main">
+<div id="mapp" class="pan"><h2>Select a seat</h2><div class="in">
+<svg id="ring" viewBox="0 0 420 420" aria-label="Seats around the fire"></svg>
+<div class="leg"><span><i style="background:#2fbf4a"></i>Available</span><span><i style="background:#c9003a"></i>Taken</span><span><i style="background:#1084d0"></i>Your pick</span><span><i style="background:#ffd23f"></i>Yours</span></div>
+<div class="fine" id="count"></div></div></div>
+<div id="side">
+<div class="pan" id="buy"><h2>Order</h2><div class="in">
+<div class="row"><span>Seat</span><span id="oseat">none selected</span></div>
+<div class="row"><span>Ticket price</span><span>$0.00</span></div>
+<div class="row"><span>Facility charge</span><span>$0.00</span></div>
+<div class="row"><span>Convenience fee</span><span>1 sandwich topping</span></div>
+<div class="row t"><span>Total</span><span>BRING YOUR OWN</span></div>
+<label for="nm">Name on ticket</label>
+<input type="text" id="nm" maxlength="16" autocomplete="off" placeholder="Your name">
+<label><input type="checkbox" id="ok"> I agree to bring a topping and not be weird about it</label>
+<button class="btn" id="go" type="button" disabled>Complete purchase</button>
+<div id="msg"></div></div></div>
+<div class="pan" id="mine" style="display:none"><h2>Your ticket</h2><div class="in">
+<div id="tick"><h3>THURSDAY FIRE NIGHT</h3><div id="tn"></div><div id="ts"></div><div class="no" id="tc"></div></div>
+<button class="btn red" id="rm" type="button">Release my seat</button>
+<div class="fine" style="margin-top:6px">No refunds because nothing was charged.</div></div></div>
+<div class="pan"><h2>Who's around the fire</h2><div class="in"><ol id="crowd"></ol><div class="fine" id="none">Nobody yet. Be first.</div></div></div>
+</div></div>
+<div class="fine" style="text-align:center;margin:10px">All sales final. Fire is hot. Sandwich toppings not included.</div>
+</div>
+<script src="desk.js"></script>
+<script src="seats-config.js"></script>
+<script>
+(function(){
+var N=20, API=String(window.SEATS_API||'').trim(), LIVE=!!API;
+var PASS=atob('QVVTUElDSU9VU3xGSVJFTklHSFR8QlVSTnxTQU5EV0lDSA==');
+var sel=null, state={seats:{},mine:null}, loaded=false, down=false, busy=false, sent=0, applied=0, ns='http://www.w3.org/2000/svg';
+function $(id){return document.getElementById(id);}
+function get(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function put(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v);}catch(e){}}
+var solved=get('fn_done')==='1', locked=LIVE&&!solved;
+/* The ticket token proves a seat is yours. Not an fn_ key, so reset.html leaves it alone. */
+var token=get('tfn_ticket');
+if(!token){var r=new Uint8Array(16);crypto.getRandomValues(r);token=Array.prototype.map.call(r,function(x){return ('0'+x.toString(16)).slice(-2);}).join('');put('tfn_ticket',token);}
+function el(t,a,p){var e=document.createElementNS(ns,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+function msg(t){$('msg').textContent=t;}
+
+function preview(q){
+  var seats={}; try{seats=JSON.parse(get('fn_seats')||'{}')||{};}catch(e){}
+  var mine=get('fn_myseat');
+  if(mine&&!seats[mine]){mine=null;put('fn_myseat',null);}
+  if(q.action==='reserve'){
+    if(seats[q.seat])return Promise.reject(new Error('Someone just took that seat.'));
+    seats[q.seat]=q.name; mine=String(q.seat); put('fn_myseat',mine);
+  }else if(q.action==='release'&&mine){delete seats[mine];mine=null;put('fn_myseat',null);}
+  put('fn_seats',JSON.stringify(seats));
+  return Promise.resolve({seats:seats,mine:mine?Number(mine):null});
+}
+function live(q){
+  var ctl=new AbortController(), t=setTimeout(function(){ctl.abort();},20000);
+  /* No Content-Type header on purpose: it keeps this a "simple" request, which Apps Script accepts. */
+  return fetch(API,{method:'POST',body:JSON.stringify(Object.assign({pass:PASS,token:token},q)),signal:ctl.signal})
+    .then(function(r){return r.json();})
+    .catch(function(){throw new Error('Can\u2019t reach the ticket office. Try again in a sec.');})
+    .then(function(d){clearTimeout(t); if(!d.ok){var e=new Error(d.error);e.data=d;throw e;} return d;});
+}
+function api(q){
+  var n=++sent;
+  function use(d){ if(n<applied||!d||!d.seats)return; applied=n; state={seats:d.seats,mine:d.mine||null}; loaded=true; }
+  return (LIVE?live(q):preview(q)).then(function(d){if(down){down=false;msg('');}use(d);render();},function(e){down=!e.data;use(e.data);render();msg(e.message);throw e;});
+}
+
+function draw(){
+  var svg=$('ring'); svg.textContent='';
+  var d=el('defs',{},svg), g=el('radialGradient',{id:'gl'},d);
+  el('stop',{offset:'0','stop-color':'#ff8a00','stop-opacity':'.7'},g); el('stop',{offset:'1','stop-color':'#ff8a00','stop-opacity':'0'},g);
+  el('circle',{cx:210,cy:210,r:120,fill:'url(#gl)'},svg);
+  // logs
+  el('rect',{x:182,y:222,width:56,height:9,fill:'#6b3a1a',transform:'rotate(20 210 226)'},svg);
+  el('rect',{x:182,y:222,width:56,height:9,fill:'#8a4b22',transform:'rotate(-20 210 226)'},svg);
+  // flame
+  el('path',{d:'M210 168 C228 190 236 205 230 222 C226 232 194 232 190 222 C184 205 196 192 210 168Z',fill:'#e0561b'},svg);
+  el('path',{d:'M210 190 C220 204 222 214 218 222 C214 228 206 228 202 222 C198 214 202 204 210 190Z',fill:'#ffd23f'},svg);
+  for(var i=1;i<=N;i++){
+    var a=(i-1)/N*Math.PI*2-Math.PI/2, x=210+Math.cos(a)*162, y=210+Math.sin(a)*162, who=state.seats[i];
+    var cls='seat'+(who?' taken':'')+(state.mine===i?' mine':'')+(sel===i?' sel':'');
+    var gr=el('g',{'class':cls,'data-n':i,tabindex:0,role:'button','aria-label':'Seat '+i+(who?' taken by '+who:' available')},svg);
+    el('rect',{x:x-19,y:y-15,width:38,height:30,rx:5},gr);
+    var t=el('text',{x:x,y:who?y-2:y+5,'text-anchor':'middle'},gr); t.textContent=i;
+    if(who){var t2=el('text',{x:x,y:y+9,'text-anchor':'middle'},gr);t2.textContent=who.slice(0,6);}
+    (function(n){gr.addEventListener('click',function(){pick(n);});gr.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(n);}});})(i);
+  }
+}
+function pick(n){
+  if(locked){msg('Finish the hunt first.');return;}
+  if(!loaded||busy)return;
+  if(state.mine){msg('You already hold a seat. Release it first.');return;}
+  if(state.seats[n]){msg('Seat '+n+' is taken by '+state.seats[n]+'.');return;}
+  sel=n; msg(''); render();
+}
+function render(){
+  var s=state.seats, my=state.mine, names=[];
+  if(sel&&s[sel]){if(my!==sel)msg('Someone just took that seat.');sel=null;}
+  for(var i=1;i<=N;i++){ if(s[i])names.push([i,s[i]]); }
+  draw();
+  $('count').textContent=locked?'Seating is locked.':!loaded?(down?'Ticket office unreachable.':'Calling the ticket office\u2026'):(N-names.length)+' of '+N+' seats left.';
+  var cr=$('crowd'); cr.textContent='';
+  names.forEach(function(p){var li=document.createElement('li');li.textContent='Seat '+p[0]+': '+p[1];cr.appendChild(li);});
+  $('none').textContent=locked?'Finish the hunt to see who is coming.':!loaded?'Loading\u2026':'Nobody yet. Be first.';
+  $('none').style.display=names.length?'none':'block';
+  var has=!!(my&&s[my]);
+  $('buy').style.display=has?'none':'block';
+  $('mine').style.display=has?'block':'none';
+  if(has){
+    $('tick').style.display='block';
+    $('tn').textContent='Guest: '+s[my];
+    $('ts').textContent='Seat '+my+' of '+N+' \u00b7 Row: FIRE';
+    $('tc').textContent='CONF # FN-'+(1000+my*37)+'-'+s[my].replace(/[^A-Za-z]/g,'').toUpperCase().slice(0,3);
+  }
+  $('oseat').textContent=sel?('Seat '+sel):'none selected';
+  chk();
+}
+function chk(){$('go').disabled=busy||locked||!loaded||!(sel&&$('nm').value.trim()&&$('ok').checked);}
+function working(on){busy=on;$('go').textContent=on?'Processing\u2026':'Complete purchase';$('rm').disabled=on;chk();}
+$('nm').addEventListener('input',chk);
+$('ok').addEventListener('change',chk);
+$('go').addEventListener('click',function(){
+  var nm=$('nm').value.trim().replace(/\s+/g,' ').slice(0,16);
+  if(!sel||!nm||busy)return;
+  msg(''); working(true);
+  api({action:'reserve',seat:sel,name:nm}).then(function(){sel=null;$('nm').value='';$('ok').checked=false;render();},function(){}).then(function(){working(false);});
+});
+$('rm').addEventListener('click',function(){
+  if(busy)return; msg(''); working(true);
+  api({action:'release'}).catch(function(){}).then(function(){working(false);});
+});
+function refresh(){ if(!locked&&!busy&&!document.hidden) api({action:'list'}).catch(function(){}); }
+
+if(LIVE){
+  $('proto').style.display='none';
+  if(!solved){$('unsolved').style.display='block';$('unsolved').textContent='LOCKED: finish the hunt to see who is coming and grab a seat.';}
+  setInterval(refresh,30000);
+  document.addEventListener('visibilitychange',refresh);
+}else{
+  if(!solved)$('unsolved').style.display='block';
+  function local(o){put('fn_seats',JSON.stringify(o));api({action:'list'});}
+  $('samp').addEventListener('click',function(e){e.preventDefault();
+    var s=Object.assign({},state.seats), demo={3:'Sample Sam',7:'Pat',8:'Jordan',12:'Not Real Rae',15:'Mo',18:'Ghost Guest'}; for(var k in demo){if(!s[k])s[k]=demo[k];} local(s);});
+  $('clr').addEventListener('click',function(e){e.preventDefault();put('fn_myseat',null);sel=null;local({});});
+}
+render(); refresh();
+})();
+</script></body></html>

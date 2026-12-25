@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><link rel="icon" href="../favicon.ico" sizes="any"><link rel="icon" type="image/png" href="../favicon.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Item - Art by Julian</title>
+<meta name="claude:search" content="Item page of a joke late-1990s style online auction site for handmade pottery, prints and photos. Shows a photo, starting bid, a countdown timer, a description and a Place Bid box that explains how to bid over Instagram. Also known as an old eBay listing page.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="hdr"></div>
+
+<div class="wrap">
+  <div class="layout">
+    <div id="side"></div>
+    <main id="main"></main>
+  </div>
+</div>
+
+<div class="modalbg" id="mbg">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mtitle">
+    <h3 id="mtitle">Almost There!</h3>
+    <div class="in">
+      <p>Bids for Art by Julian are placed over Instagram. Send the seller a message with your bid. Here is one you can copy:</p>
+      <textarea id="msg" readonly></textarea>
+      <div class="row">
+        <button class="btn go" type="button" id="copy">Copy Message</button>
+        <a class="btn" id="igLink" target="_blank" rel="noopener" href="#">Open Seller&rsquo;s Instagram</a>
+        <button class="btn" type="button" id="mclose">Close</button>
+      </div>
+      <p class="small" id="copied" style="min-height:1.4em;color:#009933"></p>
+    </div>
+  </div>
+</div>
+
+<div id="ftr"></div>
+
+<script src="lots.js"></script>
+<script src="site.js"></script>
+<script>
+(function () {
+  var LOTS = window.LOTS, CATS = window.CATS, S = window.Site, IG = window.IG;
+  var main = document.getElementById('main');
+  var lot = null, endAt = 0;
+
+  function find() {
+    var m = /lot-(\d+)/.exec(location.hash || '');
+    var id = m ? parseInt(m[1], 10) : 1;
+    for (var i = 0; i < LOTS.length; i++) if (LOTS[i].id === id) return LOTS[i];
+    return null;
+  }
+
+  function render() {
+    lot = find();
+    if (!lot) {
+      S.sidebar('all');
+      main.innerHTML = '<h1 class="page">Item not found</h1><p>That item has been sold, stolen, or never existed. <a href="index.html">Back to all items</a>.</p>';
+      return;
+    }
+    document.title = lot.title + ' - Art by Julian';
+    S.sidebar(lot.cat);
+    var end = S.endOf(lot); endAt = end.getTime();
+    var prev = LOTS[(lot.id - 2 + LOTS.length) % LOTS.length];
+    var next = LOTS[lot.id % LOTS.length];
+    main.innerHTML =
+      '<div class="crumbs"><a href="index.html">Home</a> &gt; <a href="index.html#cat-' + lot.cat + '">' + S.esc(CATS[lot.cat]) + '</a> &gt; Item ' + lot.num + '</div>' +
+      '<div class="item-head"><h1>' + S.esc(lot.title) + '</h1></div>' +
+      '<div class="item-grid">' +
+        '<div class="photo"><img src="' + lot.img + '" alt="' + S.esc(lot.title) + '"></div>' +
+        '<div>' +
+          '<table class="info">' +
+            '<tr><th>Item #</th><td>' + lot.num + '</td></tr>' +
+            '<tr><th>Category</th><td><a href="index.html#cat-' + lot.cat + '">' + S.esc(CATS[lot.cat]) + '</a></td></tr>' +
+            '<tr><th>Starting bid</th><td><span class="price">' + S.money(lot.start) + '</span></td></tr>' +
+            '<tr><th>Number of bids</th><td>0 &nbsp;<span class="small">Be the first!</span></td></tr>' +
+            '<tr><th>Time left</th><td><span class="timeleft" id="tl"></span></td></tr>' +
+            '<tr><th>Closes</th><td>' + S.endText(end) + ' <span class="small">(your time)</span></td></tr>' +
+            '<tr><th>Quantity</th><td>1</td></tr>' +
+          '</table>' +
+          '<div class="bidbox">' +
+            '<label for="bid">Your maximum bid (US $):</label><br>' +
+            '<input type="text" id="bid" inputmode="decimal" autocomplete="off" value="' + lot.start + '"> ' +
+            '<button class="btn go" type="button" id="place">Place Bid</button>' +
+            '<div class="small">Enter ' + S.money(lot.start) + ' or more.</div>' +
+            '<div class="err" id="err" role="alert"></div>' +
+          '</div>' +
+          '<div class="sellerbox"><a href="seller.html"><img src="img/seller_t.jpg" alt="Seller photo"></a>' +
+            '<div><b>Seller: julian</b><br><a href="seller.html">About the seller</a> | <a href="' + IG + '" target="_blank" rel="noopener">Instagram</a></div></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="desc"><h3>Description</h3><div class="body">' + lot.desc.map(function (p) { return '<p>' + p + '</p>'; }).join('') + '</div></div>' +
+      '<div class="nav2"><a href="item.html#lot-' + prev.id + '">&laquo; Previous item</a><a href="index.html">Back to all items</a><a href="item.html#lot-' + next.id + '">Next item &raquo;</a></div>';
+
+    document.getElementById('place').addEventListener('click', placeBid);
+    document.getElementById('bid').addEventListener('keydown', function (e) { if (e.key === 'Enter') placeBid(); });
+    tick();
+    window.scrollTo(0, 0);
+  }
+
+  function tick() {
+    var el = document.getElementById('tl');
+    if (el) el.textContent = S.left(endAt - Date.now(), true);
+  }
+
+  function placeBid() {
+    var raw = document.getElementById('bid').value.replace(/[$,\s]/g, '');
+    var amt = parseFloat(raw);
+    var err = document.getElementById('err');
+    if (!isFinite(amt) || amt < lot.start) {
+      err.textContent = 'Your bid must be at least ' + S.money(lot.start) + '.';
+      return;
+    }
+    err.textContent = '';
+    var shown = (Math.round(amt * 100) / 100).toFixed(2);
+    document.getElementById('msg').value = 'Hi! I\u2019d like to bid US $' + shown + ' on Item #' + lot.num + ', \u201c' + lot.title + '\u201d. Thanks!';
+    document.getElementById('igLink').href = IG;
+    document.getElementById('copied').textContent = '';
+    document.getElementById('mbg').classList.add('on');
+  }
+
+  function closeModal() { document.getElementById('mbg').classList.remove('on'); }
+
+  document.getElementById('mclose').addEventListener('click', closeModal);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
+  document.getElementById('copy').addEventListener('click', function () {
+    var ta = document.getElementById('msg');
+    var note = document.getElementById('copied');
+    ta.focus(); ta.select();
+    var done = false;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(ta.value).then(function () { note.textContent = 'Copied!'; }, function () { note.textContent = 'Could not copy. Select the text above and copy it by hand.'; });
+        done = true;
+      }
+    } catch (e) {}
+    if (!done) {
+      try { done = document.execCommand('copy'); } catch (e2) {}
+      note.textContent = done ? 'Copied!' : 'Could not copy. Select the text above and copy it by hand.';
+    }
+  });
+
+  S.header();
+  S.footer();
+  window.addEventListener('hashchange', render);
+  render();
+  setInterval(tick, 1000);
+})();
+</script>
+<script src="../desk.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

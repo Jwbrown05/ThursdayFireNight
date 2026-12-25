@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Riddle Room</title>
+<meta name="claude:search" content="A playable crossword page for a Thursday Fire Night scavenger hunt. The puzzle is defined by a simple list of entries at the top of the script so the author can replace it; completing it reveals a message.">
+<style>
+body{background:#fff8e0;color:#222;font-family:Georgia,"Times New Roman",serif;margin:12px}
+a{color:#0033cc}h1{color:#cc3300;margin:6px 0}
+.wrap{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+table.g{border-collapse:collapse}
+table.g td{width:34px;height:34px;padding:0;position:relative;border:1px solid #444}
+table.g td.x{background:#222;border-color:#222}
+table.g input{width:100%;height:100%;border:0;background:transparent;text-align:center;font:bold 18px "Courier New",monospace;text-transform:uppercase;padding:0;outline:0;cursor:pointer}
+table.g td.cur{background:#ffe9a8}table.g td.word{background:#fff3cc}
+table.g td i{position:absolute;left:2px;top:0;font:10px Arial;font-style:normal;color:#555;pointer-events:none}
+.clues{min-width:220px;max-width:340px;font-size:15px}.clues h3{margin:10px 0 4px;color:#cc3300}
+.clues li{margin:3px 0;cursor:pointer}.clues li.on{background:#ffe9a8}
+table.g td.bad::after{content:'';position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;background:linear-gradient(to top right,transparent calc(50% - 1.5px),#e01010 calc(50% - 1.5px),#e01010 calc(50% + 1.5px),transparent calc(50% + 1.5px))}
+.tools{margin:10px 0 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tools button{font:bold 14px Georgia,serif;background:#fff;border:2px solid #222;border-radius:4px;padding:6px 12px;cursor:pointer}
+.tools button:hover{background:#ffe9a8}
+#chk{font:14px "Courier New",monospace;margin:6px 0 0;min-height:1.3em}
+#pop{position:fixed;left:0;right:0;top:0;bottom:0;z-index:99990;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(20,5,0,.82)}
+#pop.on{display:flex}
+#pop .card{max-width:540px;max-height:90vh;overflow:auto;background:#fff8e0;border:5px double #cc3300;box-shadow:0 0 40px #ff9900;padding:18px 22px;font-family:"Courier New",monospace;text-align:center;animation:ppin .45s cubic-bezier(.2,1.5,.4,1)}
+#pop h2{margin:0 0 10px;color:#cc3300;font:bold 26px Georgia,serif;letter-spacing:.04em}
+#pop .acts{margin-top:14px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#pop .acts a,#pop .acts button{font:bold 15px Georgia,serif;background:#cc3300;color:#fff;border:2px solid #222;border-radius:4px;padding:8px 16px;cursor:pointer;text-decoration:none}
+#pop .acts button{background:#fff;color:#222}
+@keyframes ppin{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+#msg{display:none;margin-top:16px;border:3px double #cc3300;padding:12px 16px;background:#fff;max-width:520px;font-family:"Courier New",monospace}
+#msg.on{display:block}
+</style>
+</head>
+<body>
+<p><a href="directory.html">&lt;&lt; back to the directory</a></p>
+<h1>The Riddle Room: Fire Night Crossword</h1>
+<p>Click a square and type. Click it again to switch between across and down. Arrow keys move. Fill in everything.</p>
+<div class="wrap"><div><table class="g" id="g"></table>
+<div class="tools"><button type="button" id="ckw">Check Word</button><button type="button" id="ckp">Check Puzzle</button><button type="button" id="ckc">Clear Marks</button></div><p id="chk" aria-live="polite"></p></div>
+<div class="clues"><h3>Across</h3><ol id="ac"></ol><h3>Down</h3><ol id="dn"></ol></div></div>
+<p id="msg"></p>
+<div id="pop" role="dialog" aria-label="Puzzle complete"><div class="card"><h2>PUZZLE COMPLETE!</h2><div id="popb"></div><div class="acts"><a href="index.html?app=chat">GO TO FIRECHAT</a><button type="button" id="popx">CLOSE</button></div></div></div>
+
+<script>
+/* ======== EDIT THIS BLOCK TO MAKE YOUR CROSSWORD ========
+   Each entry: r (row, from 0), c (column, from 0), d ('a' across or 'd' down), a (answer, letters only), q (clue).
+   Numbers are assigned automatically. Make sure crossing words share the same letter.
+   ENDING is what shows when the puzzle is solved. KEYCELLS (optional) is a list of [row,col] that get a gold
+   border and are read out in order when solved (use it if you want the solved grid to spell a word). */
+var ENTRIES = [
+  { r: 10, c: 6, d: 'd', a: 'TO', q: "Partner of 'fro' (2)" },
+  { r: 0, c: 0, d: 'a', a: 'AUSTINWEBER', q: "Kyle Bublic email buddy who uses the internet for French (11)" },
+  { r: 1, c: 5, d: 'a', a: 'FAIRIES', q: "Tinker Bell and her kin (7)" },
+  { r: 2, c: 6, d: 'a', a: 'INITDR', q: "Cipher. Take a word for \"begin\" and encode it with the keyword QUICK. Only the first five letters get encoded. Try the Cipher Desk (6)" },
+  { r: 3, c: 0, d: 'a', a: 'ACUTEST', q: "Sharpest Angle, but really it's what you are (Awwww) (7)" },
+  { r: 4, c: 1, d: 'a', a: 'RHOS', q: "Greek letters that come before sigma (4)" },
+  { r: 4, c: 8, d: 'a', a: 'GREY', q: "Earl ___, a tea (4)" },
+  { r: 6, c: 3, d: 'a', a: 'DWARKOSRO', q: "ROADWORKS anagram ahead, well, yeah, I sure hope it does (9)" },
+  { r: 7, c: 0, d: 'a', a: 'RUGS', q: "Floor coverings that really tie the room together (4)" },
+  { r: 7, c: 5, d: 'a', a: 'MINUTIA', q: "Tiny details, the kind a Bureau agent obsesses over (7)" },
+  { r: 8, c: 3, d: 'a', a: 'LOITERING', q: "Hanging around with no obvious purpose (9)" },
+  { r: 9, c: 0, d: 'a', a: 'ROBOTO', q: "Domo Arigato Mr. ________ (6)" },
+  { r: 9, c: 7, d: 'a', a: 'MERGE', q: "Highway sign: ___ ahead (5)" },
+  { r: 10, c: 0, d: 'a', a: 'AUSTINTEXAS', q: "Ben Chessers' new place or the Blexas's Capital City (11)" },
+  { r: 0, c: 0, d: 'd', a: 'AURA', q: "Dual hint with 16 Down. Vibe, or Sleeping Beauty. Count the squares (4)" },
+  { r: 5, c: 0, d: 'd', a: 'AURORA', q: "Dual hint with 1 Down. Vibe, or Sleeping Beauty. Count the squares (6)" },
+  { r: 0, c: 1, d: 'd', a: 'UNSCRUPULOUS', q: "Without morals, like certain informants (12)" },
+  { r: 0, c: 3, d: 'd', a: 'TWOTOEDSLOTH', q: "Slow tree-hanger with a pair of toes per foot (12)" },
+  { r: 2, c: 4, d: 'd', a: 'RESOW', q: "Plant again, as a lawn (5)" },
+  { r: 8, c: 4, d: 'd', a: 'OTIS', q: "Elevator brand, or Mr. Redding's first name (4)" },
+  { r: 5, c: 5, d: 'd', a: 'CAMION', q: "French for 'truck' (6)" },
+  { r: 0, c: 6, d: 'd', a: 'WAITFORIT', q: "\"Legend- _____________(9) ‑dary\" ‑Barney Stinson, or what Aaron Burr is willing to do (9)" },
+  { r: 0, c: 7, d: 'd', a: 'EIN', q: "One, in Berlin (3)" },
+  { r: 6, c: 7, d: 'd', a: 'KNEME', q: "Ancient Greek for the shin or lower leg (5)" },
+  { r: 0, c: 8, d: 'd', a: 'BRINGYOUREX', q: "Controversial Thursday Fire Night Theme (11)" },
+  { r: 0, c: 9, d: 'd', a: 'EITGRFSTIRAN', q: "Anagram of what thursday is all about: FIRESTARTING (12)" },
+  { r: 0, c: 10, d: 'd', a: 'REDHERRINGS', q: "What most of the websites in the Fire Night Directory are (11)" },
+  { r: 4, c: 11, d: 'd', a: 'YOOAGE', q: "Cipher. Take a word for \"spin\" and encode it with the keyword HAVANA. Try the Cipher Desk (6)" }
+];
+var KEYCELLS = [];
+var ENDING = 'PUZZLE COMPLETE.<br><br>THE TUNNEL ENDS HERE. THERE IS NOTHING DEEPER.<br><br>THE EXIT IS THE PLACE YOU ENTERED. THE DIRECTORY HAS A MESSAGE FOR ANYONE WHO READS IT DOWN, NOT ACROSS.<br><br>YOUR KEY WORD: <b>' + atob('QVVTUElDSU9VUw==') + '</b><br>TAKE IT TO FIRECHAT AND TYPE IT IN.';
+/* ======== END EDIT BLOCK ======== */
+
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  var R = 0, C = 0, cells = {};
+  ENTRIES.forEach(function (e) { e.a = e.a.toUpperCase().replace(/[^A-Z]/g, ''); for (var i = 0; i < e.a.length; i++) { var r = e.r + (e.d === 'd' ? i : 0), c = e.c + (e.d === 'a' ? i : 0); R = Math.max(R, r + 1); C = Math.max(C, c + 1); var k = r + ',' + c; if (cells[k] && cells[k].ch !== e.a[i]) console.warn('conflict at', k); cells[k] = { r: r, c: c, ch: e.a[i] }; } });
+  var starts = {}, n = 0;
+  ENTRIES.slice().sort(function (a, b) { return a.r - b.r || a.c - b.c; }).forEach(function (e) { var k = e.r + ',' + e.c; if (!starts[k]) starts[k] = ++n; e.n = starts[k]; });
+  var key = {}; KEYCELLS.forEach(function (p) { key[p[0] + ',' + p[1]] = 1; });
+  var g = $('#g'), inp = {};
+  for (var r = 0; r < R; r++) { var tr = document.createElement('tr'); for (var c = 0; c < C; c++) { var td = document.createElement('td'), k = r + ',' + c; if (!cells[k]) td.className = 'x'; else { if (starts[k]) { var i = document.createElement('i'); i.textContent = starts[k]; td.appendChild(i); } var inpt = document.createElement('input'); inpt.maxLength = 1; inpt.dataset.k = k; inpt.setAttribute('aria-label', 'row ' + (r + 1) + ' column ' + (c + 1)); td.appendChild(inpt); inp[k] = inpt; if (key[k]) td.style.boxShadow = 'inset 0 0 0 3px #d4a017'; } tr.appendChild(td); } g.appendChild(tr); }
+  var dir = 'a', cur = null, saved = {}; try { saved = JSON.parse(localStorage.getItem('fn_cw') || '{}'); } catch (e) {}
+  Object.keys(saved).forEach(function (k) { if (inp[k]) inp[k].value = saved[k]; });
+  function entryAt(k, d) { return ENTRIES.filter(function (e) { if (e.d !== d) return false; for (var i = 0; i < e.a.length; i++) if ((e.r + (d === 'd' ? i : 0)) + ',' + (e.c + (d === 'a' ? i : 0)) === k) return true; return false; })[0]; }
+  function cellsOf(e) { var o = []; for (var i = 0; i < e.a.length; i++) o.push((e.r + (e.d === 'd' ? i : 0)) + ',' + (e.c + (e.d === 'a' ? i : 0))); return o; }
+  function hl() {
+    Object.keys(inp).forEach(function (k) { inp[k].parentNode.classList.remove('cur', 'word'); });
+    document.querySelectorAll('.clues li').forEach(function (l) { l.classList.remove('on'); });
+    if (!cur) return; var e = entryAt(cur, dir) || entryAt(cur, dir === 'a' ? 'd' : 'a'); if (!e) return; dir = e.d;
+    cellsOf(e).forEach(function (k) { inp[k].parentNode.classList.add('word'); }); inp[cur].parentNode.classList.add('cur');
+    var li = document.getElementById('cl' + e.d + e.n); if (li) li.classList.add('on');
+  }
+  function step(k, dr, dc) { var p = k.split(',').map(Number), nk = (p[0] + dr) + ',' + (p[1] + dc); return inp[nk] ? nk : null; }
+  function focus(k) { if (!k) return; cur = k; inp[k].focus(); inp[k].select(); hl(); }
+  Object.keys(inp).forEach(function (k) {
+    var el = inp[k];
+    el.addEventListener('focus', function () { cur = k; hl(); });
+    el.addEventListener('click', function () { if (cur === k && entryAt(k, 'a') && entryAt(k, 'd')) dir = dir === 'a' ? 'd' : 'a'; cur = k; hl(); el.select(); });
+    el.addEventListener('input', function () {
+      el.value = el.value.replace(/[^a-zA-Z]/g, '').toUpperCase().slice(-1); save();
+      if (el.value) focus(step(k, dir === 'd' ? 1 : 0, dir === 'a' ? 1 : 0)); check(true);
+    });
+    el.addEventListener('keydown', function (e) {
+      var m = { ArrowRight: [0, 1], ArrowLeft: [0, -1], ArrowDown: [1, 0], ArrowUp: [-1, 0] }[e.key];
+      if (m) { e.preventDefault(); focus(step(k, m[0], m[1]) || k); }
+      else if (e.key === 'Backspace' && !el.value) { e.preventDefault(); focus(step(k, dir === 'd' ? -1 : 0, dir === 'a' ? -1 : 0)); }
+    });
+  });
+  function save() { var o = {}; Object.keys(inp).forEach(function (k) { if (inp[k].value) o[k] = inp[k].value; }); try { localStorage.setItem('fn_cw', JSON.stringify(o)); } catch (e) {} }
+  ENTRIES.slice().sort(function (a, b) { return a.n - b.n; }).forEach(function (e) {
+    var li = document.createElement('li'); li.value = e.n; li.id = 'cl' + e.d + e.n; li.textContent = e.q; if (/Try the Cipher Desk/.test(e.q)) { li.innerHTML = ''; var qa = e.q.split('Try the Cipher Desk'); li.appendChild(document.createTextNode(qa[0])); var ln = document.createElement('a'); ln.href = 'cipher.html'; ln.textContent = 'Try the Cipher Desk'; ln.style.cssText = 'color:#66ccff;text-decoration:underline'; ln.addEventListener('click', function (ev) { ev.stopPropagation(); }); li.appendChild(ln); li.appendChild(document.createTextNode(qa[1])); }
+    li.addEventListener('click', function () { dir = e.d; focus(cellsOf(e)[0]); });
+    (e.d === 'a' ? $('#ac') : $('#dn')).appendChild(li);
+  });
+  function check(fromUser) {
+    for (var k in cells) if (!inp[k].value || inp[k].value.toUpperCase() !== cells[k].ch) return;
+    try { localStorage.setItem('fn_cross', '1'); } catch (e) {}
+    var spell = KEYCELLS.map(function (p) { return cells[p[0] + ',' + p[1]].ch; }).join('');
+    var html = ENDING + (spell ? '<br><br>THE GOLD SQUARES SPELL: <b>' + spell + '</b>' : ''); $('#msg').innerHTML = html; $('#msg').className = 'on';
+    if (fromUser && !popped) { popped = true; $('#popb').innerHTML = html.replace(/^PUZZLE COMPLETE\.(<br>)*/, ''); $('#pop').className = 'on'; $('#popx').focus(); }
+  }
+  var popped = false;
+  $('#popx').addEventListener('click', function () { $('#pop').className = ''; });
+  $('#pop').addEventListener('click', function (e) { if (e.target === this) this.className = ''; });
+  function clearBad() { Object.keys(inp).forEach(function (k) { inp[k].parentNode.classList.remove('bad'); }); }
+  function runCheck(keys) {
+    clearBad(); var wrong = 0, empty = 0;
+    keys.forEach(function (k) { var v = inp[k].value.toUpperCase(); if (!v) empty++; else if (v !== cells[k].ch) { wrong++; inp[k].parentNode.classList.add('bad'); } });
+    $('#chk').textContent = wrong ? wrong + ' square' + (wrong > 1 ? 's' : '') + ' wrong (red slash).' + (empty ? ' ' + empty + ' still empty.' : '') : empty ? 'No mistakes so far. ' + empty + ' square' + (empty > 1 ? 's' : '') + ' still empty.' : 'No mistakes. Every square is right.';
+    check(true);
+  }
+  $('#ckp').addEventListener('click', function () { runCheck(Object.keys(inp)); });
+  $('#ckw').addEventListener('click', function () { var e = cur && (entryAt(cur, dir) || entryAt(cur, dir === 'a' ? 'd' : 'a')); if (!e) { $('#chk').textContent = 'Click a square first, then Check Word.'; return; } runCheck(cellsOf(e)); });
+  $('#ckc').addEventListener('click', function () { clearBad(); $('#chk').textContent = ''; });
+  Object.keys(inp).forEach(function (k) { inp[k].addEventListener('input', function () { inp[k].parentNode.classList.remove('bad'); }); });
+  check();
+})();
+</script>
+<script src="desk.js"></script>
+</body>
+</html>

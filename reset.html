@@ -1,0 +1,6 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Start over</title>
+<style>body{font:16px "Times New Roman",serif;background:#fff8dc;color:#000;max-width:520px;margin:40px auto;padding:0 16px}button{font:inherit;padding:8px 16px;margin-right:8px;cursor:pointer}</style></head>
+<body><h2>Start over?</h2><p>This wipes your keys, tokens, found clues and crossword progress on this browser. The hunt starts from scratch.</p>
+<button id="go" type="button">Wipe my progress</button><a href="index.html">never mind</a><p id="m"></p>
+<script>document.getElementById('go').onclick=function(){try{Object.keys(localStorage).filter(function(k){return k.indexOf('fn_')===0&&k!=='fn_ver'}).forEach(function(k){localStorage.removeItem(k)});localStorage.setItem('fn_ver','3')}catch(e){}document.getElementById('m').textContent='Done. Taking you back to the start...';setTimeout(function(){location.href='index.html'},900)}</script></body></html>
